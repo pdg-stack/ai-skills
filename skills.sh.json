@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Career",
+      "description": "Skills for building and reviewing job-application documents.",
+      "skills": [
+        "mbb-resume-builder"
+      ]
+    }
+  ]
+}

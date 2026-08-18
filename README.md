@@ -1,0 +1,50 @@
+# AI Skills
+
+A collection of reusable Agent Skills, published for install via [skills.sh](https://www.skills.sh/) and the `npx skills` CLI.
+
+## Install
+
+```sh
+npx skills add pdg-stack/ai-skills
+```
+
+Or install a single skill:
+
+```sh
+npx skills add pdg-stack/ai-skills/mbb-resume-builder
+```
+
+## Skills in this repo
+
+| Skill | Description |
+|---|---|
+| [`mbb-resume-builder`](./mbb-resume-builder) | Build or rewrite a resume/CV in the exact style top strategy consulting firms (McKinsey, BCG, Bain) expect, delivered as a one-page `.docx`/`.pdf` plus a reviewer-notes document. |
+
+## Repo layout
+
+Each skill lives in its own top-level folder, named exactly like the skill's `name` field:
+
+```text
+ai-skills/
+  <skill-name>/
+    SKILL.md        # required — frontmatter (name, description) + instructions
+    scripts/         # optional — executable helpers the skill can call
+    references/      # optional — longer docs loaded on demand, not upfront
+    assets/          # optional — templates, fixtures, static files
+```
+
+`skills.sh.json` at the repo root groups skills into sections on the repo's skills.sh page (cosmetic only — see [docs](https://www.skills.sh/docs/customize)).
+
+## Contributing / adding a new skill
+
+1. Create a new top-level folder named after the skill.
+2. Fill in `SKILL.md` frontmatter: `name` (must match the folder name, lowercase-hyphenated) and `description` (what it does + when an agent should trigger it).
+3. Keep `SKILL.md` itself short — move long reference material into `references/` and link to it.
+4. If you add `scripts/`, keep them deterministic and document what they do and any side effects (network calls, file writes) in `SKILL.md`. If a script has dependencies, include a `package.json` (or equivalent) inside the skill folder so it's self-contained.
+5. Test the skill locally with a coding agent before publishing.
+6. Add the skill to the table above and to `skills.sh.json`.
+7. Commit, push to `main`, done — no registry submission needed. Once the repo is public, `npx skills add pdg-stack/ai-skills` works immediately, and skills.sh lists it automatically from install telemetry the first time someone installs it.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
