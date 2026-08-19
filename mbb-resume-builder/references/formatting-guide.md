@@ -6,26 +6,37 @@ reads the content. Every source consulted agrees on this hierarchy: the content 
 more than the format, but the format has to be flawless and invisible (i.e., the reader should
 never consciously notice it).
 
-## Page length — the one hard rule
+## Page length (Interactive choice)
 
-**Exactly one page. No exceptions.** This is the single most consistent rule across every
-source, official and unofficial, for candidates at every level — including partners with 20+
-years of experience. If content doesn't fit, cut the weakest bullets; do not shrink below the
-minimum font size (see below) and do not spill to a second page.
+Always ask the candidate rather than silently defaulting — see SKILL.md step 2, "Question 4 —
+Page-length." Two options:
+
+- **Strict one page (default recommendation).** This is the single most consistent rule across
+  every source, official and unofficial, for candidates at every level — including partners with
+  20+ years of experience. If content doesn't fit, cut the weakest bullets; do not shrink below
+  the minimum font size (see below) and do not spill to a second page — tighten wording and use
+  abbreviations instead.
+- **Flexible (one to two pages, candidate trims later).** Generate the resume without the
+  one-page constraint, and note in the reviewer-notes document which bullets/sections the
+  candidate should cut to get back to one page. This is a deliberate exception, not the MBB
+  norm — useful for experienced hires with genuinely dense backgrounds, but riskier for MBB
+  applications, since firms expect one page.
 
 Two-page CVs are only conventionally accepted in some continental European, Middle Eastern, or
 Asian offices for experienced hires — if the candidate is unsure which convention applies,
-default to one page; it is always the safer choice.
+default to strict one page; it is always the safer choice.
 
-## Page setup
+## Page size and margins (Interactive choice)
 
 | Element | Spec |
 |---|---|
-| Paper size | US Letter (8.5" × 11") by default; A4 if the candidate is applying to a European/UK/Asia-Pacific office and the firm's portal expects A4 |
+| Paper size | US Letter (8.5" × 11") by default; A4 if the candidate is applying to a European/UK/Asia-Pacific office and the firm's portal expects A4
+Default to US Letter if the candidate is unsure.
+"Narrow (0.5" on top-bottom, 0.5" on sides) (default)" | "Normal (1.0" on top-bottom, 1.0" on sides)" | "Custom (specify in next message)" .
 | Margins | 0.5"–1.0" on all sides. 0.5" is the minimum before it looks cramped; don't go below it. If squeezed for space, 0.6"–0.7" is a good middle ground before cutting content. |
 | Orientation | Portrait |
 
-## Typography
+## Typography (Interactive choice)
 
 | Element | Spec |
 |---|---|
@@ -36,10 +47,108 @@ default to one page; it is always the safer choice.
 | Job title / company line | 10.5–11.5pt, bold for the company or role (pick one convention and use it everywhere) |
 | Dates / location | Same size as body text, often italicized or right-aligned to visually separate from the description |
 
+## Abbreviations: Save space without sacrificing clarity
+
+Use abbreviations liberally for common, trivial, or industry-standard terms — *on first mention
+as well as repeats*. This is distinct from jargon (which should be cut); these are abbreviations
+a business reader will instantly recognize.
+
+| Term | Abbreviation | Notes |
+|---|---|---|
+| **Titles/seniority** |
+| Senior | Sr. | Always abbreviate |
+| Chief Operating Officer / Chief Financial Officer / Chief Executive Officer | COO / CFO / CEO | Always use short form |
+| Vice President | VP | Standard |
+| Director | Dir. | Optional; use if space is tight |
+| Manager | Mgr. | Optional; use if space is tight |
+| Associate | Assoc. | Optional; use if space is tight |
+| **Degrees** |
+| Master of Business Administration | MBA | Always |
+| Bachelor of Commerce / Science / Engineering / Arts / Technology | B.Com / B.Sc. / B.E. / B.A. / B.Tech. | Always |
+| Post-Graduate Diploma | PGD | Always |
+| **Practice/domain areas** |
+| Consumer Practice / Consumer Goods | CPG or Consumer Practice (keep full if it's a named firm practice) | Use CPG if space is tight |
+| Digital / Analytics / Strategy | Digit. / Analytics / Strat. | Optional; mostly for consistency within the resume |
+| **Geography (ISO alpha-2 codes)** |
+| India | IN | If showing multiple countries, use codes |
+| United States | US | Use codes |
+| United Kingdom | UK | Exception — UK is more common than "GB" |
+| **Time (year shortening)** |
+| January 2023 | Jan '23 | Standard abbreviation saves ~4 chars per date |
+| 2023–2024 | '23–'24 | Saves significant space in tenure lines |
+
+**Policy on abbreviations:** use them **on first mention itself** — never spell out "Senior"
+or "Chief Operating Officer" even once. Don't keep the full title for first mention. These are
+universally recognized terms; spelling them out wastes characters. Consistency matters more than
+a single "explanation" of the abbreviation.
+
+**Country deduplication:** If all entries (work experience + education) are in the same country,
+**drop the country entirely** and show only the city. If entries span multiple countries, use
+ISO alpha-2 codes (IN, US, UK, SG, etc.) after the city. Never spell out full country names.
+
+
+**Other abbreviation suggestions for the review doc:** Well-known institution abbreviations
+(e.g., IIT for Indian Institute of Technology, IIM for Indian Institute of Management, MIT,
+LSE, etc.) are recognized by MBB screeners but are a personal preference — flag these as
+optional recommendations in the reviewer-notes document rather than auto-applying them, since
+some candidates prefer the full name for brand impact.
+
+## Education line format
+
+**Format: everything on one line.** Institution (bold), degree (abbreviated), GPA — all left-
+aligned on the same line; tenure right-aligned on the same line via tab stop. City is skipped
+(it's already shown in work experience).
+
+```
+Indian Institute of Management, Ahmedabad, PGD in Mgmt. [GPA 3.7/4.0]     Jun '12 – Mar '14
+University of Delhi, B.Com Honors [GPA 3.8/4.0]                           Jul '11 – May '15
+INSEAD, Executive Program, Digital Transformation                          '19
+```
+
+**Rules:**
+- Institution name is **bold**; degree and GPA are **regular weight** (not bold)
+- GPA is shown in **square brackets** after the degree: `[GPA 3.7/4.0]`
+- Use abbreviated degrees on first mention: MBA, B.Com, B.Sc., B.E., PGD, B.Tech., etc.
+- Tenure is always a **month + year range** (e.g., Jun '12 – Mar '14), not a single year —
+  except for single-year programs (e.g., executive programs: '19). If the range is unknown, use
+  placeholder `[MMM'YY – MMM'YY]`
+- Tenure is **right-aligned** via the same tab-stop mechanism used in Professional Experience
+- City and country are **dropped entirely** from education entries — if the candidate studied
+  abroad, mention the country using ISO alpha-2 code after the institution name only
+- Education bullets (honors, scholarships, etc.) appear below, flush-left with no indentation,
+  same as Professional Experience bullets
+
+
+## Bullet formatting: size, indentation, and spacing
+
+- **Bullet size:** Keep at body text size — the bullet glyph (•) is
+  rendered at the **same point size as body text**, not smaller. Smaller bullets (8–9pt) can
+  hurt readability and ATS parsing.
+- **Left indentation: NONE.** Bullets start flush with the left margin (indent: 0, hanging: 0).
+  This reclaims ~0.25" of horizontal space per line across every bullet on the page — a
+  significant gain for fitting content on one page.
+- **Bullet-to-text spacing:** A single space character between the bullet glyph and text start
+  is sufficient. Don't add extra padding.
+- **Spacing after each bullet:** Current value (2 twentieths-of-point = 0.1pt) is already
+  minimal. This is not a space-savings lever.
+
+**Orphan avoidance (strict rule):** Each bullet point should fit on a single rendered line
+whenever possible. Having only 1–2 words spill onto a second line is a **strict no** — it
+wastes the remaining horizontal space on that line and signals poor utilization. If a bullet
+must wrap to two lines, ensure the second line carries at least 4–5 meaningful words. To fix
+orphans:
+1. Use abbreviations aggressively (see "Abbreviations" section above)
+2. Tighten wording — cut filler phrases, use shorter synonyms
+3. If it still wraps by 1–2 words, restructure the sentence
+
+**Best practice for space savings:** Use abbreviations (title, degree, tenure) and tighter
+dates (Jan '23 vs. January 2023), not formatting compression.
+
 **The "font-size trick":** dropping a single line (often the last bullet of the Additional
 Information section) by half a point (e.g., 10.5pt → 10pt) is a well-documented, invisible way
 to reclaim a line of space to make everything fit on one page. Use it only as a last resort
 after cutting content, and only ever drop by 0.5pt — anything more is visible.
+But if you do that do mention it in the review document.
 
 ## Font family choice — always ask, don't silently pick one
 
@@ -73,15 +182,29 @@ bold inside a bullet (see "Bold usage within the document" below).
 
 - **Section header row:** left-aligned, bold, small caps or ALL CAPS, with a hairline rule
   underneath (paragraph bottom border) — never use a table to fake a divider line.
-- **Entry header row:** Company/Institution on the left (bold), Location and Dates on the
-  right, aligned on the same line. This is the "dot-leader" or right-tab pattern — implement it
-  with a right-aligned tab stop, not manual spaces (manual spacing breaks the moment the font
-  or content changes length).
-- **Sub-line (optional):** one italicized or regular-weight line describing the team/employer,
-  directly under the entry header.
-- **Bullets:** standard round bullet (•), hanging indent so wrapped lines align under the text
-  (not under the bullet), single-spaced within a bullet, small paragraph spacing between
-  bullets (2–4pt) so the eye can separate them without wasting a full blank line.
+- **Entry header row (Professional Experience):** **Company** (bold) + *Designation* (italic) on
+  the left, separated by an em-dash; **Location + Tenure** right-aligned on the same line. This
+  saves one line per entry vs. putting designation on a separate subtitle line. Use a
+  right-aligned tab stop, not manual spaces.
+  ```
+  Bain & Company – Sr. Assoc. Consultant                    Mumbai | Jun '19 – Dec '22
+  ```
+  The designation uses abbreviations (Sr., VP, COO, etc.) and goes adjacent to the company name
+  — never on its own line. If the combined left+right text is too long for one line, the
+  generator falls back to two lines automatically.
+- **Sub-line (optional):** one italicized line describing the team/practice area (e.g.,
+  "Consumer Practice, Retail & CPG") — only if it adds real information beyond the designation.
+  Do NOT use the sub-line just to repeat the role title.
+- **Entry header row (Extracurricular Activities & Leadership):** activity/organization name only
+  (bold), left-aligned — no right-aligned location or tenure. This is intentional: unlike
+  Professional Experience and Education, this section stays timeline-free to keep it compact and
+  focused on the achievement itself.
+- **Skills / Additional Information lines:** `Label: text` format — no location or tenure field;
+  these entries never had one to begin with.
+- **Bullets:** standard round bullet (•) rendered at the **same point size as body text** (not
+  smaller), with **zero left indentation** — bullets start flush with the left margin. Wrapped
+  lines align under the text (not under the bullet), single-spaced within a bullet, small
+  paragraph spacing between bullets (2–4pt).
 - **Space between entries:** slightly more than between bullets (6–8pt) so entries are visually
   distinct blocks.
 - **Space between sections:** the largest gap on the page (10–12pt), but still tight — white
@@ -131,7 +254,7 @@ land on the number first. Treat it as optional, and if used:
   `grammar-style-guide.md`)
 
 The generator script (`scripts/generate_resume.js`) supports this via `**double asterisks**`
-inside any bullet, subtitle, or Additional Information text — see the schema comment at the
+inside any bullet, subtitle, or Skills text — see the schema comment at the
 top of that file.
 
 ## File format and naming
@@ -153,10 +276,10 @@ top of that file.
 Font:            Times New Roman (default recommendation — always ask the candidate first)
 Name size:       18pt, bold
 Section heading: 11pt, bold, ALL CAPS, bottom border
-Entry header:    10.5pt, bold company/role
+Entry header:    10.5pt — Company bold, Designation italic, separated by " – "
 Body/bullets:    10.5pt
-Margins:         0.6in all sides
-Page size:       US Letter
+Margins:         0.5in all sides (minimum acceptable; do not go below)
+Page size:       US Letter (A4 for European/UK offices)
 Line spacing:    single, ~4pt space after bullets, ~8pt space after each entry
 ```
 These are defaults, not requirements — swap in Garamond, Calibri, Arial, A4, or tighter

@@ -20,10 +20,7 @@ because consulting resumes follow different, stricter rules than a typical corpo
 
 ## Never silently cut weak content
 
-This is a workflow-wide policy, referenced throughout the reference files rather than repeated
-in each: **never unilaterally delete a bullet, GPA, test score, or any other candidate-provided
-content just because it looks weak.** The candidate owns their own resume. When something is
-weak:
+This is a workflow-wide policy, referenced throughout the reference files: **never unilaterally delete a bullet, GPA, test score, or any other candidate-provided content just because it looks weak.** The candidate owns their own resume. When something is weak:
 
 1. Try to genuinely strengthen it first (find the missing number, sharpen the scope, reframe
    toward a trait — see `references/grammar-style-guide.md`).
@@ -33,6 +30,7 @@ weak:
 3. For genuinely conventional omissions (a GPA below 3.5, a mediocre test score), surface the
    MBB convention and the reasoning to the candidate as a recommendation — don't apply it as a
    silent edit. They decide.
+4. If the data is insufficient / missing then add a placeholder in the draft and note it in the reviewer-notes document, rather than silently skipping it. The candidate can then supply the missing number or scope later.
 
 The only content that's cut without asking is content the formatting/content guides flag as
 categorically inappropriate regardless of strength (a photo, an objective statement, a full
@@ -40,7 +38,7 @@ street address) — that's a formatting/norms rule, not a judgment call about qu
 
 ## Workflow
 
-### 1. Intake — accept whatever input the candidate has
+### 1. Intake — accept whatever input the candidate has, then confirm missing contact details
 
 Don't require a specific format. Handle whatever shows up:
 
@@ -61,24 +59,73 @@ Don't require a specific format. Handle whatever shows up:
 - **A personal website/portfolio URL** — `web_fetch` it for bio, project, and work-history
   content.
 
+**Missing contact details (interactive choice):** After extracting all content, check whether
+the candidate's resume includes email, phone, city, and/or LinkedIn URL. Present **one interactive
+prompt per missing detail** (using `ask_user_input_v0` if available), each with two options:
+"Add it (I'll type it)" and "Skip." Combine all missing items into a single interactive prompt
+with one question per missing field, so the candidate answers once rather than being asked
+three separate times.
+
+Example (if email and LinkedIn are missing but phone and city are present):
+
+| Missing detail | Options presented |
+|---|---|
+| Email | "Add email" / "Skip" |
+| LinkedIn URL | "Add LinkedIn URL" / "Skip" |
+
+If the candidate chooses "Add" for any field, ask them to type the value in their next message.
+If they skip all, note in the review doc that adding these will strengthen the resume's usability
+for recruiters. If they provide some, validate format (email looks like an email, phone looks
+like a phone, city like a city, LinkedIn URL is an actual linkedin.com link).
+
 Whatever the source, extract everything usable before asking the candidate anything — only ask
 about genuine gaps (missing numbers, unclear scope, no extracurriculars mentioned anywhere,
 which candidate-type bucket they're in, a LinkedIn URL if none was shared) rather than
 re-requesting information already supplied.
 
-### 2. Establish candidate type, target, and font
+### 2. Establish candidate type, target, page-length strategy, and font
 
-- **Candidate type** — undergrad/early-career, MBA/graduate candidate, or experienced hire
-  (5+ years)? Determines section order and space allocation — see `references/content-guide.md`,
-  "The five sections."
-- **Target firm(s)** — one specific firm or general MBB? Tailoring is a light touch (see
-  "Tailoring" in `references/content-guide.md`), not a different resume.
-- **Font family** — always ask, don't silently default. Present the comparison table in
-  `references/formatting-guide.md` ("Font family choice") and state the recommendation (Times
-  New Roman, unless the candidate is fighting to fit content on one page, in which case Garamond
-  is worth surfacing too). If an interactive choice widget is available, this is a good fit for
-  it (single-select, 4 short options); otherwise ask directly in text. If the candidate has no
-  preference, proceed with the recommendation and say so rather than asking again.
+Gather these choices from the candidate via **a single interactive prompt** (using
+`ask_user_input_v0` if available) covering all three decisions at once — don't ask them
+separately across multiple turns:
+
+**Question 1 — Candidate type & target:**
+Options: "Undergrad / early-career" | "MBA / graduate" | "Experienced hire (5+ yrs)"
+Determines section order and space allocation — see `references/content-guide.md`, "The five
+sections." Follow up separately (inline or as a second prompt) to ask if they're targeting one
+specific firm or general MBB — tailoring is a light touch (see "Tailoring" in
+`references/content-guide.md`).
+
+**Question 2 — Page size:**
+Options: "US Letter (8.5" × 11") (for US / India)" | "A4 (8.27" × 11.69") (for European/UK/Asia-Pacific)"
+
+| Element | Spec |
+|---|---|
+| Paper size | US Letter (8.5" × 11") by default; A4 if the candidate is applying to a European/UK/Asia-Pacific office and the firm's portal expects A4
+Default to US Letter if the candidate is unsure.
+
+**Question 3 — Page margins:**
+Options: "Narrow (0.5" on top-bottom, 0.5" on sides) (default)" | "Normal (1.0" on top-bottom, 1.0" on sides)" | "Custom (specify in next message)" 
+
+| Margins | 0.5"–1.0" on all sides. 0.5" is the minimum before it looks cramped; don't go below it. If squeezed for space, 0.6"–0.7" is a good middle ground before cutting content. |
+| Orientation | Portrait |
+
+
+**Question 4 — Page-length:**
+Options: "Strict 1-page (MBB standard)" | "Flexible (1-2 pages, trim later)"
+
+| Option | What it means |
+|---|---|
+| **Strict 1-page (MBB standard)** | Enforce one-page render. If content overflows, the review doc flags which bullets to cut or how to tighten via abbreviations / layout tweaks. This is the default recommendation. |
+| **Flexible (1-2 pages, you trim later)** | Generate the resume without the one-page constraint. Review doc will note that the candidate should manually select which bullets/sections to remove to reach one page. Useful for experienced hires with genuinely dense backgrounds, but riskier for MBB applications (firms expect one page). |
+
+**Question 5 — Typography:**
+Options: "Times New Roman" | "Garamond" | "Calibri" | "Arial" | "Other (specify)"
+
+Briefly state that Times New Roman is the safest default and Garamond fits more text per line.
+If they pick "Other," ask them to name the font in their next message. If no preference,
+proceed with Times New Roman and say so. See `references/formatting-guide.md`, "Font family
+choice," for the full comparison rationale.
 
 ### 3. Gather and shape the content
 
@@ -92,9 +139,8 @@ gathering:
   each, and use the same section if the candidate asks to reframe ("mold") a specific bullet
   toward a particular trait — the technique there rewrites framing around real facts, never
   invents new ones.
-- If the candidate can't immediately supply a number, ask for it directly rather than drafting
-  an unquantified bullet.
-- Don't invent or inflate numbers or scope the candidate didn't actually own.
+- If a number is missing, then ask for it directly. If the candidate can't supply it immediately, then add a placeholder in the draft and note it in the reviewer-notes document, rather than silently skipping it or leaving.
+- Don't invent or inflate numbers or scope the candidate didn't actually own. It's safer to add a placeholder [] and note it in the reviewer-notes document than to guess or embellish.
 - Apply the "Never silently cut weak content" policy above throughout this step.
 
 ### 4. Write the bullets
@@ -103,6 +149,17 @@ Read `references/grammar-style-guide.md` before writing or polishing any bullet.
 formula (**action verb + what you did/scope + quantified result**), vary the action verb every
 time, match verb tense to past/current role, and cut filler phrases on sight. Run the "Final
 line-edit pass" checklist against every bullet.
+
+**Single-line optimization (orphan avoidance):** Aim to fit each bullet point on a single
+rendered line whenever possible. Having only 1–2 words spill onto a new line is a **strict no**
+— it wastes horizontal space and signals poor space utilization. If a bullet wraps, either:
+1. Tighten the wording so it fits on one line, or
+2. If it must wrap, ensure the second line carries at least 4–5 meaningful words — not just
+   a dangling phrase.
+
+Use abbreviations (see `references/formatting-guide.md`, "Abbreviations") aggressively to
+reclaim characters: "Senior" → "Sr.", "January 2023" → "Jan '23", etc. The abbreviation map
+in the generator script handles most of these automatically.
 
 ### 5. Structure and generate the resume files (.docx and .pdf)
 
@@ -116,22 +173,33 @@ python /mnt/skills/public/docx/scripts/office/soffice.py --headless --convert-to
 ```
 
 The script encodes the formatting defaults from `references/formatting-guide.md` (one page,
-0.6" margins, section-heading rules, right-aligned dates that fall back to two lines rather than
-collide when a name is long, hanging-indent bullets) and produces both the `.docx` (the editable
+0.5" margins, section-heading rules, right-aligned dates that fall back to two lines rather than
+collide when a name is long, zero-indent bullets) and produces both the `.docx` (the editable
 source) and, via the conversion command above, the `.pdf` (what actually gets submitted in
 practice) — always deliver both. Override style values (font, paper size, margins, header
 alignment, sizes) via the optional `"style"` block in the data file rather than editing the
 script.
 
 Map candidate data into the JSON like this:
-- **Professional Experience / Education / Extracurricular Activities & Leadership** sections
-  use "role" entries: `left` (company/institution, bold), `right` (location + dates,
-  right-aligned), optional `subtitle` (role title/degree, italicized), and `bullets`.
-- **Additional Information** uses "line" entries: `label` (bold) + `text`.
+- **Professional Experience** entries: `left` (company name, rendered **bold** — designation, rendered *italic*
+  on the same line), `right` (City, ISO alpha-2 Country-code | Tenure, right-aligned), and
+  `bullets`.
+- **Education** entries: `left` (institution name, rendered **bold**, degree [GPA rendered *italic*]), e.g.
+  "IIMA,MBA [GPA 3.7/4.0]". City is dropped from education entries. `right` (month and year range, e.g. "Jul'12 – Apr'14", right-aligned), If year range is unknown, use placeholder "[MMM'YY – MMM'YY]".
+- **Extracurricular Activities & Leadership** entries: `left` (activity/organization name, rendered
+  **bold**), optional `subtitle` (role, italic), and `bullets`. Location and tenure are
+  intentionally omitted from the rendered line for this section — see
+  `references/content-guide.md`.
+- **Skills / Additional Information** uses "line" entries: `label` (bold) + `text` — these never
+  carry a location/tenure field either.
 - Any bullet, subtitle, or "line" text may wrap a phrase in `**double asterisks**` for bold —
   see `references/formatting-guide.md`, "Bold usage within the document," before using this: it
   isn't a documented MBB rule, it's an optional, honestly-caveated enhancement, and if used it
   must be applied consistently (the quantified phrase, in every bullet) not selectively.
+- **Abbreviations** are applied automatically by the generator when `"abbreviations": true`
+  (default). This covers titles (Sr., VP, COO), degrees (MBA, B.Com, B.Tech.), months
+  (Jan, Feb), years (2023 → '23), and more. Don't pre-abbreviate in the data file — let the
+  script handle it. Don't reduce font size to avoid orphans — tighten wording instead.
 
 ### 6. Verify — always render and look at it
 
@@ -143,9 +211,8 @@ pdfinfo output.pdf | grep Pages     # must say "Pages: 1"
 pdftoppm -jpeg -r 150 output.pdf page
 ```
 
-Then view `page-1.jpg`. Check for exactly one page, no collisions on any entry header line,
-consistent formatting throughout, and nothing clipped at the edges. Fix the *data* and
-regenerate rather than hand-patching the file.
+Then view `page-1.jpg`. Check for page length (adheres to user's preference), no collisions on any entry header line, consistent formatting throughout, and nothing clipped at the edges. Ensure page size, margins, font-family, font-size and bullet identation all adhere to user's preference. 
+Fix the *data* and regenerate rather than hand-patching the file.
 
 ### 7. Generate the reviewer-notes document
 
@@ -153,11 +220,10 @@ Write a markdown file (`FirstName_LastName_Resume_Review.md`) following the stru
 `references/reviewer-notes-template.md`: overall assessment, trait coverage (a percentage
 breakdown, not just a qualitative label), a bullet-by-bullet analysis table (this is where
 everything kept-but-weak from the "Never silently cut" policy actually surfaces, alongside the
-strongest bullets — one table, not separate prose sections), a strengths/weaknesses summary,
+strongest bullets — one table, not separate prose sections), a strengths/weaknesses summary in tabular format,
 what to highlight or prepare to defend in an interview, and a "Consider including" section that
 cross-checks against the candidate's LinkedIn profile (if provided) and offers a few general
-ideas drawn from common patterns on strong MBB resumes. This is a required deliverable, not
-optional polish — it's the mechanism that replaces silently dropping weak content.
+ideas drawn from common patterns on strong MBB resumes.
 
 ### 8. Final QA pass
 
@@ -170,22 +236,21 @@ Save all three files to the outputs directory:
 - `FirstName_LastName_Resume.pdf`
 - `FirstName_LastName_Resume_Review.md`
 
-(add a firm/version tag to the resume files if the candidate is maintaining multiple tailored
-versions — see `references/formatting-guide.md`). Present all three together.
+(add a version number suffix to the resume file names — see `references/formatting-guide.md`). Present all three together.
 
 ## Quick-reference non-negotiables
 
 Fast gut-check list — for an actual draft, read the reference files:
 
-- **One page. Always.** No exceptions for seniority or experience.
+- **One page or slightly more.** Depending on the user's preference in the interactive choice.
 - **Every bullet has a number**, or a documented reason it's flagged instead of invented.
 - **Five sections max**, order depends on candidate type.
 - **No photo, no objective statement, no tables/columns/graphics, no color beyond black.**
 - **Different action verb on every bullet**, matched to past/present tense correctly.
 - **Weak GPA/test scores/bullets get flagged, never silently deleted** — see "Never silently
   cut weak content" above.
-- **One font, one date format, one bullet style** — zero inconsistency anywhere on the page.
-- **Deliver three files every time**: `.docx`, `.pdf`, and the reviewer-notes `.md`.
+- **One font, one bullet glyph style, same bullet indentation** — zero inconsistency anywhere on the page.
+- **Deliver three files every time**: `.docx`, `.pdf`, and the reviewer-notes `.md` with version number as suffix.
 
 ## Reference files
 

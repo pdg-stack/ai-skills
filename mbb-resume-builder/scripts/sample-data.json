@@ -1,39 +1,67 @@
 {
-  "name": "JANE DOE",
-  "contact": "New Delhi, India  |  jane.doe@email.com  |  +91 98765 43210  |  linkedin.com/in/janedoe",
+  "name": "ROHAN KAPOOR",
+  "contact": "Bengaluru, IN  |  rohan.kapoor@email.com  |  linkedin.com/in/rohankapoor",
   "style": {
     "font": "Times New Roman",
     "paperSize": "letter",
-    "marginsIn": 0.6,
+    "marginsIn": 0.5,
     "nameSizePt": 18,
     "headingSizePt": 11,
     "entryHeaderSizePt": 10.5,
     "bodySizePt": 10.5,
-    "headerAlign": "center"
+    "headerAlign": "center",
+    "strictOnePage": true
   },
+  "abbreviations": true,
   "sections": [
     {
       "heading": "Professional Experience",
       "entries": [
         {
-          "left": "Barter Technologies Pte. Ltd.",
-          "right": "Singapore | Jan 2023 \u2013 Jun 2026",
-          "subtitle": "Chief Operating Officer",
+          "left": "Vantage Exchange",
+          "right": "Singapore, SG | May '21 – Present",
+          "subtitle": "Co-founder, COO & Head of Product",
           "bullets": [
-            "Led a 40-person cross-functional team to scale operations across 3 markets, growing GMV **5x to $28M annually**",
-            "Built the company's unit-economics model from scratch, identifying **a 22% contribution-margin gap** that reshaped pricing strategy",
-            "Negotiated 6 strategic partnerships with logistics providers, **cutting fulfillment costs 18%** and improving delivery SLAs to 95%",
-            "Mentored 4 first-time managers as direct reports, **3 of whom were promoted within 12 months**"
+            "Pivoted the business from crypto payment processing to a prediction-markets trading terminal, scaling the new product to **$18M+ in annual trading volume**",
+            "Raised **$1.5M+** in institutional capital across 2 funding rounds, owning investor relations, financial modeling, and diligence end-to-end",
+            "Scaled B2B payment processing from zero to **12 institutional clients** across UAE and Europe, reaching **$85K ARR** within a VASP-licensed entity"
           ]
         },
         {
-          "left": "Bain & Company",
-          "right": "Mumbai, India | Jun 2019 \u2013 Dec 2022",
-          "subtitle": "Senior Associate Consultant, Consumer Practice",
+          "left": "AutoNest",
+          "right": "Gurugram, IN | Feb '19 – Apr '21",
+          "subtitle": "AVP, Business Insights & Strategy",
           "bullets": [
-            "Developed a market-entry strategy for a $500M FMCG client, identifying **a $60M whitespace opportunity** in tier-2 cities",
-            "Led primary research across 12 markets and 40+ stakeholder interviews, informing a board-level go-to-market decision",
-            "Restructured a client's regional distribution network, **reducing logistics cost by 14% ($4.2M annually)**"
+            "Directed a **35-person data organization** supporting India's business, partnering with CXOs to set the analytics roadmap for a PE-backed, Series-F multinational",
+            "Redesigned sell-side pricing and inspection algorithms across appointments, auctions, and dealer acquisition, improving funnel conversion",
+            "Restructured buy-side assortment and inventory recommendation logic, aligning listing price and condition scoring across the marketplace"
+          ]
+        },
+        {
+          "left": "PolicyBridge",
+          "right": "Mumbai, IN | Aug '14 – Feb '19",
+          "subtitle": "Head of Analytics",
+          "bullets": [
+            "Built the analytics and channel-development function from scratch for a POSP-led insurance distribution platform, later listed on the NSE",
+            "Supported 2+ institutional fundraising rounds by leading investor-facing analytics and due-diligence data rooms for the management team",
+            "Established the company's first data and observability infrastructure, enabling systematic tracking of partner and end-user behavior at scale"
+          ]
+        },
+        {
+          "left": "Vertex Analytics",
+          "right": "Mumbai, IN | May '13 – Aug '14",
+          "subtitle": "Sr. Consultant, Advanced Analytics & Big Data (CPG)",
+          "bullets": [
+            "Led delivery for the firm's largest CPG account, managing multiple project teams across segmentation, trade promotion, and recommender-system engagements",
+            "Segmented consumers in a multi-billion-dollar category to quantify competitive risk from new entrants, informing the client's response strategy"
+          ]
+        },
+        {
+          "left": "Nimbus Semiconductor (acq. by Meridian Corp, NASDAQ: MRDN)",
+          "right": "Pune, IN | Jul '07 – Jun '11",
+          "subtitle": "Sr. Software Engineer, Team IDE",
+          "bullets": [
+            "Managed the product lifecycle of an Eclipse-based embedded-systems IDE used across the company's chipset toolchain"
           ]
         }
       ]
@@ -42,50 +70,35 @@
       "heading": "Education",
       "entries": [
         {
-          "left": "Indian Institute of Management",
-          "right": "Ahmedabad, India | 2019",
-          "subtitle": "Master of Business Administration; GPA 3.7/4.0",
-          "bullets": [
-            "President, Consulting Club (1 of 220 students elected); grew paid membership 3x in one year",
-            "Awarded Dean's Merit Scholarship (2 of 220 students)"
-          ]
+          "left": "Indian Institute of Management, Ahmedabad",
+          "right": "2011 – 2013",
+          "subtitle": "PGD in Mgmt., Business Administration",
+          "bullets": []
         },
         {
-          "left": "University of Delhi",
-          "right": "New Delhi, India | 2015",
-          "subtitle": "Bachelor of Commerce, Honors; GPA 3.8/4.0",
-          "bullets": [
-            "Graduated top 5% of class; recipient of the University Gold Medal in Economics"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "Extracurricular Activities & Leadership",
-      "entries": [
+          "left": "INSEAD",
+          "right": "2018",
+          "subtitle": "Executive Program, Digital Transformation & Innovation",
+          "bullets": []
+        },
         {
-          "left": "National Cadet Corps",
-          "right": "New Delhi, India | 2013 \u2013 2015",
-          "bullets": [
-            "Commanded a 30-cadet platoon during a national-level camp, ranked in the top 10 of 200 platoons"
-          ]
+          "left": "Indian Institute of Technology, Bombay",
+          "right": "2003 – 2007",
+          "subtitle": "B.Tech., Electrical, Electronics and Communications Engineering",
+          "bullets": []
         }
       ]
     },
     {
-      "heading": "Additional Information",
+      "heading": "ADDITIONAL INFORMATION",
       "entries": [
         {
           "label": "Skills",
-          "text": "SQL, Python (pandas), Tableau, advanced financial modeling"
+          "text": "SQL, Python, Tableau, financial modeling"
         },
         {
           "label": "Languages",
-          "text": "English (native), Hindi (native), French (professional working proficiency)"
-        },
-        {
-          "label": "Interests",
-          "text": "Ranked state-level chess player; completed the Comrades Marathon (89km) in 2022"
+          "text": "English (full professional proficiency), Hindi (native)"
         }
       ]
     }

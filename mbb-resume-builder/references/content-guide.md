@@ -47,7 +47,7 @@ Every MBB resume has (at most) these five sections. Nothing else.
 2. Education
 3. Professional / Work Experience
 4. Extracurricular Activities & Leadership
-5. Additional Information (skills, languages, interests)
+5. Skills (skills, languages, interests)
 
 **Section order depends on candidate type:**
 
@@ -119,10 +119,15 @@ This is the section screeners spend the most time on — get it right before pol
 else.
 
 **Structure per role:**
-- Header line: Company (bold) — Location, with the role title and dates (right-aligned or on
-  the next line). Keep this pattern identical across every entry.
-- One short line (optional but recommended) describing the employer/team if it's not
-  self-explanatory, mirroring how the Education section headline works.
+- **Header line (single line):** Company (bold) – Designation (italic) — on the left, separated
+  by an em-dash. Location and tenure right-aligned on the same line. The designation goes
+  **adjacent to the company name** to save one line per entry. Use abbreviated titles: Sr. (not
+  Senior), VP (not Vice President), COO (not Chief Operating Officer), etc.
+  ```
+  Bain & Company – Sr. Assoc. Consultant                    Mumbai | Jun '19 – Dec '22
+  ```
+- **Sub-line (optional):** one italicized line for the practice area or team description — only
+  if it adds value beyond what's in the designation. Do NOT repeat the role title here.
 - 2–5 bullets, most impressive first (screeners often only read the first one or two per role).
   Fewer than 2 suggests the role wasn't worth including; more than 5 dilutes the strongest
   points and eats page space.
@@ -155,6 +160,12 @@ Most commonly missing section, and one of the most consequential — this is whe
 compensate for average grades, a non-target school, or thin work history, and where firms
 look for entrepreneurial drive and leadership outside a paid role.
 
+**Formatting note:** unlike Professional Experience and Education, entries here render as
+activity/organization name plus bullets only — location and tenure are intentionally left off
+the rendered line, same as the Skills section. This keeps the section compact and focused on
+the achievement itself rather than a timeline. See `formatting-guide.md`, "Structure within a
+section."
+
 **Include (not exhaustive), written with the same bullet discipline as work experience:**
 - University clubs / societies — especially leadership positions (President > Member).
   The more senior the position, the more it counts.
@@ -164,6 +175,9 @@ look for entrepreneurial drive and leadership outside a paid role.
 - Volunteering, community organizing, and non-formal entrepreneurship (something started even
   without an official organization behind it).
 - Writing, art, or other public creative output — published work, a following, a body of work.
+- **Hobbies and interests with specific, quantifiable details** — "Competed in three amateur
+  barbecue championships" or "State-ranked chess player" belongs here, not in the Skills
+  section. Include only if unusual and specific enough to stand out in an interview.
 - If the candidate graduated 5+ years ago, extracurriculars should generally be
   post-university, current, and substantive — not repackaged college clubs.
 
@@ -171,7 +185,7 @@ look for entrepreneurial drive and leadership outside a paid role.
 - Passive memberships with no role or outcome
 - Anything that can't be tied to leadership, initiative, or measurable impact
 
-## 5. Additional Information
+## 5. Skills
 
 Keep this short — a few lines, organized by category. Do not force categories that are empty.
 
@@ -184,9 +198,11 @@ Keep this short — a few lines, organized by category. Do not force categories 
   matters more than people think: MBB firms run global staffing models, so multilingual
   candidates are more deployable.
 - **Certifications** — CFA, CPA, PMP, or similar, if relevant.
-- **Interests** — the most underrated line on the resume. Specific and unusual beats generic:
-  "Competed in three amateur barbecue championships" beats "cooking"; "Cycled 1,200km across
-  [region] solo" beats "traveling." This is what a case interviewer remembers and opens with.
+- **Interests** — only unusual, specific interests here. Generic hobbies ("reading," "traveling,"
+  "music") should go in the Extracurricular section instead if they belong on the resume at all.
+  When an interest is worth listing, be specific: "Competed in three amateur barbecue
+  championships" beats "cooking"; "Cycled 1,200km across [region] solo" beats "traveling."
+  This is what a case interviewer remembers and opens with.
 
 **Do NOT include:**
 - Generic, unspecific hobbies ("reading," "traveling," "music") with no detail

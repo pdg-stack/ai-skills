@@ -48,7 +48,7 @@ one or two traits reads as one-dimensional even if every individual bullet is st
 Quick check against the five-section structure (`content-guide.md`): is each expected section
 present, in the right order for this candidate's type (undergrad/MBA/experienced hire), and
 appropriately weighted? Flag anything missing (most commonly: no extracurricular section, or an
-Additional Information section that's empty or generic).
+Skills section that's empty or generic).
 
 ### 4. Bullet-by-bullet analysis
 One table covering every bullet worth commenting on — strong and weak together, not split into
@@ -100,6 +100,24 @@ self-assess against — never asserted as true of them. For example:
 
 Tailor which of these actually apply based on what's genuinely missing from this candidate's
 draft — don't list all 5 by rote if only 2 are relevant gaps.
+
+### 8. Abbreviation recommendations (optional further shortening)
+
+List any institution names, credentials, or terms that could be further abbreviated if the
+candidate is comfortable — these are **not auto-applied** because they involve a judgment call
+about brand recognition vs. space savings.
+
+| Current | Suggested abbreviation | Rationale |
+|---|---|---|
+| Indian Institute of Management | IIM | Well-known to MBB screeners; saves ~25 chars |
+| Indian Institute of Technology | IIT | Universally recognized in consulting recruiting |
+| Massachusetts Institute of Technology | MIT | Standard abbreviation |
+| London School of Economics | LSE | Standard abbreviation |
+| Chartered Financial Analyst | CFA | Keep full if space allows; abbreviate if tight |
+
+Only include entries relevant to this candidate's resume. The candidate decides whether to
+apply these — some prefer the full name for brand impact, especially for less-universally-known
+institutions.
 
 ## Tone
 
