@@ -76,3 +76,14 @@ def test_cli_prints_clickable_link_in_temp_dir(
     link = capsys.readouterr().out.strip().splitlines()[-1]
     assert link.startswith("file:///") and link.endswith("fibonacci_palette_preview.html")
     assert (tmp_path / "fibonacci_palette_77" / "fibonacci_palette_preview.html").exists()
+
+
+def test_preview_title_and_tabs() -> None:
+    from export import to_preview
+
+    page = to_preview(300, "brand color #E866E8")
+    assert "<title>Fibonacci Color Palette</title>" in page
+    assert "<h1>Fibonacci Color Palette</h1>" in page
+    for tab in ("palette", "contrast", "dashboard"):
+        assert f'data-tab="{tab}"' in page
+    assert "Light vs dark" in page and 'data-tab="compare"' not in page
