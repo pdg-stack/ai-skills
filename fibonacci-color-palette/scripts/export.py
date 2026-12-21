@@ -7,7 +7,8 @@ Writes snake_case files into ``--out-dir``:
     fibonacci_palette_<variant>_tailwind.js   Tailwind ``theme.extend.colors`` config
     fibonacci_palette_<variant>_tokens.json   design tokens (W3C draft ``$value``/``$type``)
     fibonacci_palette_<variant>_figma.json    Figma variables (import via plugin or connector)
-    fibonacci_palette_preview.html            strict vs accessible, side by side
+    fibonacci_palette_preview.html            interactive page: pills, contrast, mock dashboard,
+                                              light/dark x strict/accessible
 
 <variant> is ``strict`` or ``accessible``.
 
@@ -18,12 +19,12 @@ Example:
 from __future__ import annotations
 
 import argparse
-import html
 import json
+from dataclasses import asdict
 from pathlib import Path
 
-from contrast import PairResult, check_palette, make_accessible
-from palette import ROLES, Color, build_palette, resolve_hue
+from contrast import check_palette, make_accessible, text_scores
+from palette import ROLES, Color, build_dark_palette, build_palette, resolve_hue
 
 TEMPLATE_PATH = Path(__file__).resolve().parent.parent / "assets" / "preview_template.html"
 
@@ -48,10 +49,15 @@ def to_markdown(palette: dict[str, Color]) -> str:
     return "\n".join(rows) + "\n"
 
 
-def to_css(palette: dict[str, Color]) -> str:
-    """CSS custom properties on ``:root``."""
-    lines = [f"  --color-{role}: {palette[role].hex};" for role in ROLES]
-    return ":root {\n" + "\n".join(lines) + "\n}\n"
+def to_css(palette: dict[str, Color], dark: dict[str, Color] | None = None) -> str:
+    """CSS custom properties on ``:root`` (light), plus ``[data-theme="dark"]`` if given."""
+
+    def block(selector: str, pal: dict[str, Color]) -> str:
+        lines = [f"  --color-{role}: {pal[role].hex};" for role in ROLES]
+        return selector + " {\n" + "\n".join(lines) + "\n}\n"
+
+    css = block(":root", palette)
+    return css if dark is None else css + "\n" + block('[data-theme="dark"]', dark)
 
 
 def to_tailwind(palette: dict[str, Color]) -> str:
@@ -89,66 +95,72 @@ def to_figma(palette: dict[str, Color]) -> str:
     return json.dumps({"collection": "fibonacci_palette", "variables": variables}, indent=2) + "\n"
 
 
-def _label_role(role: str) -> str:
-    """Role whose color is used for a swatch's label (text, or background on the text swatch)."""
-    return "background" if role == "text" else "text"
+def _color_data(color: Color) -> dict[str, object]:
+    """One color in every format the preview offers for copying."""
+    return {
+        "hex": color.hex,
+        "rgb": list(color.rgb),
+        "hsl": [round(v) for v in color.hsl],
+        "hsb": [round(color.h), round(color.s), round(color.b)],
+    }
 
 
-def _swatches_html(palette: dict[str, Color], results: list[PairResult]) -> str:
-    """HTML block for one variant: swatches, sample UI and the contrast table."""
-    p = {r: palette[r].hex for r in ROLES}
-    swatches = "".join(
-        f'<div class="sw" style="background:{p[r]};color:{p[_label_role(r)]}">'
-        f"<b>{r}</b><span>{p[r]}</span></div>"
-        for r in ROLES
-    )
-    sample = (
-        f'<div class="sample" style="background:{p["background"]};color:{p["text"]}">'
-        f"<h3>Heading text</h3><p>Body copy on the background color.</p>"
-        f'<button style="background:{p["primary"]};color:{p["text"]}">Primary button</button> '
-        f'<span class="badge" style="background:{p["accent"]};color:{p["text"]}">Accent</span>'
-        f"</div>"
-    )
-    rows = "".join(
-        f"<tr><td>{html.escape(r.pair)}</td><td>{r.ratio}:1</td><td>{r.required}:1</td>"
-        f'<td class="{"ok" if r.passed else "bad"}">{"pass" if r.passed else "FAIL"}</td></tr>'
-        for r in results
-    )
-    return (
-        f'<div class="swatches">{swatches}</div>{sample}'
-        f"<table><tr><th>Pair</th><th>Ratio</th><th>Needs</th><th></th></tr>{rows}</table>"
-    )
+def _variant_data(palette: dict[str, Color], theme: str, changes: list[str]) -> dict[str, object]:
+    """Everything the preview needs for one theme + variant: colors, pairs, text scores."""
+    pairs = []
+    for r in check_palette(palette, theme):
+        row = asdict(r)
+        row["aaa"] = r.ratio >= 7.0
+        row["aa_large"] = r.ratio >= 3.0
+        pairs.append(row)
+    return {
+        "colors": {role: _color_data(palette[role]) for role in ROLES},
+        "pairs": pairs,
+        "scores": text_scores(palette),
+        "changes": changes,
+    }
 
 
-def to_preview(
-    strict: dict[str, Color], accessible: dict[str, Color], changes: list[str], hue: float
-) -> str:
-    """Fill the preview template with both variants."""
+def build_data(hue: float, source: str) -> dict[str, object]:
+    """All four palettes (light/dark x strict/accessible) as JSON-ready data for the preview."""
+    themes: dict[str, object] = {}
+    for theme, builder in (("light", build_palette), ("dark", build_dark_palette)):
+        strict = builder(hue)
+        accessible, changes = make_accessible(strict, theme)
+        themes[theme] = {
+            "strict": _variant_data(strict, theme, []),
+            "accessible": _variant_data(accessible, theme, changes),
+        }
+    return {"hue": round(hue), "source": source, "themes": themes}
+
+
+def to_preview(hue: float, source: str) -> str:
+    """Fill the single-file interactive preview template with the palette data."""
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
-    notes = "".join(f"<li><b>{r}</b>: {ROLE_NOTES[r]}</li>" for r in ROLES)
-    changelog = (
-        "".join(f"<li>{html.escape(c)}</li>" for c in changes) or "<li>No changes needed.</li>"
-    )
-    return (
-        template.replace("{{hue}}", f"{hue:.0f}")
-        .replace("{{strict}}", _swatches_html(strict, check_palette(strict)))
-        .replace("{{accessible}}", _swatches_html(accessible, check_palette(accessible)))
-        .replace("{{roles}}", notes)
-        .replace("{{changes}}", changelog)
-    )
+    # "</" is escaped so the JSON can never close the surrounding <script> tag.
+    data = json.dumps(build_data(hue, source)).replace("</", "<\\/")
+    return template.replace("{{hue}}", f"{hue:.0f}").replace("{{data}}", data)
 
 
-def write_all(hue: float, out_dir: Path) -> list[Path]:
-    """Generate every export for ``hue`` into ``out_dir`` and return the written paths."""
+def write_all(hue: float, out_dir: Path, source: str = "") -> list[Path]:
+    """Generate every export for ``hue`` into ``out_dir`` and return the written paths.
+
+    ``source`` is a human-readable description of the input (shown in the preview).
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     strict = build_palette(hue)
-    accessible, changes = make_accessible(strict)
+    dark_strict = build_dark_palette(hue)
+    accessible, _ = make_accessible(strict, "light")
+    dark_accessible, _ = make_accessible(dark_strict, "dark")
     written: list[Path] = []
-    for variant, pal in (("strict", strict), ("accessible", accessible)):
+    for variant, pal, dark in (
+        ("strict", strict, dark_strict),
+        ("accessible", accessible, dark_accessible),
+    ):
         base = f"fibonacci_palette_{variant}"
         files = {
             f"{base}.md": to_markdown(pal),
-            f"{base}.css": to_css(pal),
+            f"{base}.css": to_css(pal, dark),
             f"{base}_tailwind.js": to_tailwind(pal),
             f"{base}_tokens.json": to_tokens(pal),
             f"{base}_figma.json": to_figma(pal),
@@ -158,7 +170,7 @@ def write_all(hue: float, out_dir: Path) -> list[Path]:
             path.write_text(content, encoding="utf-8")
             written.append(path)
     preview = out_dir / "fibonacci_palette_preview.html"
-    preview.write_text(to_preview(strict, accessible, changes, hue), encoding="utf-8")
+    preview.write_text(to_preview(hue, source or f"hue {hue:.0f}"), encoding="utf-8")
     written.append(preview)
     return written
 
@@ -174,7 +186,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out-dir", type=Path, default=Path("palette_out"))
     args = parser.parse_args(argv)
     hue = resolve_hue(args.hue, args.hex_color, args.mood, args.seed)
-    for path in write_all(hue, args.out_dir):
+    if args.hex_color:
+        source = f"brand color {args.hex_color}"
+    elif args.mood:
+        source = f'mood "{args.mood}"'
+    else:
+        source = f"hue {hue:.0f}"
+    for path in write_all(hue, args.out_dir, source):
         print(path)
     return 0
 

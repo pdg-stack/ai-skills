@@ -8,6 +8,18 @@ Source: an Instagram reel. Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 
 - **Background**: same hue, saturation 5, brightness 100. A tinted near-white.
 - **Accent**: primary rotated by 144 degrees (the next Fibonacci number), wrapping past 360.
 
+## Dark theme (extension, not part of the reel)
+
+| Role | Hue | Saturation | Brightness |
+|---|---|---|---|
+| Background | H | 21 | 13 |
+| Text | H | 5 | 100 |
+| Primary | H | 55 | 89 (unchanged) |
+| Accent | (H + 144) mod 360 | 55 | 89 (unchanged) |
+
+21 and 13 are Fibonacci numbers; text reuses the light background recipe. The label on a primary
+button is the dark background color.
+
 ## Roles in plain language
 
 - Primary: the brand color. Buttons, links, key surfaces.
