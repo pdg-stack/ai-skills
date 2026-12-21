@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fibonacci palette (hue {{hue}})</title>
+<meta name="claude:search" content="Interactive color palette report generated from the Fibonacci HSB rule. Shows four colors (primary, text, background, accent) as pills with copyable codes, WCAG contrast scores, a mock usage dashboard and light and dark variants. Tabs and export buttons. Also called a brand color palette or design tokens preview.">
 <style>
   :root { --ink: #1c1c1e; --muted: #6b6b70; --line: #e3e3e6; --chrome: #f6f6f8; }
   * { box-sizing: border-box; }
@@ -394,10 +395,17 @@ document.getElementById("copy-compare").onclick = () => copy(compareText(), "com
 
 /* ---------------- export: PNG, JPG, PDF, HTML ---------------- */
 // target is "full" (whole report, every tab) or a section id (just that section).
-function download(blob, name) {
+async function download(blob, name) {
+  // Inside a Claude artifact the sandbox blocks direct downloads: use its "downloads" capability.
+  const dl = window.claude && claude.use ? await claude.use("downloads") : null;
+  if (dl) {
+    try { await dl.save({ filename: name, data: blob }); return true; }
+    catch (e) { toast(e && e.code === "declined" ? "Save cancelled" : "Saving is not available here"); return false; }
+  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  return true;
 }
 const fileBase = (target) => `fibonacci_palette_${DATA.hue}_${state.theme}_${state.variant}${target === "full" ? "" : "_" + target.replace("sec-", "")}`;
 
@@ -431,7 +439,7 @@ async function renderImage(type, target) {
   return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("blocked"))), type, 0.92));
 }
 async function exportImage(type, ext, target) {
-  try { download(await renderImage(type, target), `${fileBase(target)}.${ext}`); toast(`Saved ${ext.toUpperCase()}`); }
+  try { if (await download(await renderImage(type, target), `${fileBase(target)}.${ext}`)) toast(`Saved ${ext.toUpperCase()}`); }
   catch (e) { toast(`${ext.toUpperCase()} export is blocked in this browser. Use PDF or HTML.`); }
 }
 function exportPdf(target) {
@@ -445,15 +453,14 @@ function exportPdf(target) {
   toast("In the print window, choose 'Save as PDF'");
   setTimeout(() => window.print(), 400);
 }
-function exportHtml(target) {
+async function exportHtml(target) {
   // A self-contained copy of this page with the current theme, variant and tab preselected.
   let src = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
     /const state = \{[^}]*\};/, `const state = { theme: "${state.theme}", variant: "${state.variant}", tab: "${state.tab}" };`);
   if (target !== "full") {
     src = src.replace("</head>", `<style>.panel{display:block!important}.sec:not(#${target}),.pagehead,.noexport{display:none!important}</style></head>`);
   }
-  download(new Blob([src], { type: "text/html" }), `${fileBase(target)}.html`);
-  toast("Saved HTML");
+  if (await download(new Blob([src], { type: "text/html" }), `${fileBase(target)}.html`)) toast("Saved HTML");
 }
 function doExport(kind, target) {
   if (kind === "png") return exportImage("image/png", "png", target);
@@ -469,6 +476,7 @@ document.querySelectorAll("[data-export]").forEach((el) => {
   el.classList.add("noexport");
   el.innerHTML = `<button class="icon-btn${full ? " wide" : ""}" aria-haspopup="true" aria-label="${full ? "Export full report" : "Export this section"}" title="${full ? "Export full report" : "Export this section"}">${ICON_DL}${full ? "<span>Export report</span>" : ""}</button>
     <div class="menu" role="menu">${[["png", "PNG image"], ["jpg", "JPG image"], ["pdf", "PDF"], ["html", "HTML page"]]
+      .filter(([k]) => !(k === "pdf" && window.claude)) // printing is blocked in the artifact sandbox
       .map(([k, l]) => `<button role="menuitem" data-k="${k}">${l}</button>`).join("")}</div>`;
   const menu = el.querySelector(".menu");
   el.querySelector(".icon-btn").onclick = (e) => { e.stopPropagation(); const was = menu.classList.contains("open"); closeMenus(); menu.classList.toggle("open", !was); };
