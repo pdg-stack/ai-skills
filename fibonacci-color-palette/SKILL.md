@@ -44,8 +44,11 @@ often fails WCAG (for example primary on background at hue 210 is 2.45:1). Say s
 3. **Report.** Show the strict hex table, the contrast pass/fail table, and what the accessible
    variant changed (it only lowers brightness; hue and saturation are kept). The strict palette is
    the default and is never silently altered. Recommend the accessible variant where strict fails.
-4. **Preview.** Offer the generated HTML preview (strict and accessible side by side with sample
-   heading, button and badge). If a publish-as-artifact tool is available, publish it.
+4. **Preview.** Offer the generated `fibonacci_palette_preview.html`: a single interactive page
+   with Light/Dark and Strict/Accessible toggles, copyable color pills (hex, RGB, HSL, HSB), the
+   contrast table with AA/AAA, black-and-white text scores per color, a mock usage dashboard, a
+   "what each color means / does not mean" section, and a comparison of all four palettes. Tell the
+   user to open the file in a browser; if a publish-as-artifact tool is available, publish it.
 5. **Explain** each role in one sentence (see the table above and `references/fibonacci_rule.md`).
 6. **Figma (optional).** If a Figma connector is available and the user wants variables, use the
    `*_figma.json` file as the source of values; otherwise leave the JSON for manual import.
@@ -63,8 +66,15 @@ See `references/accessibility_notes.md` for how the adjuster works and its limit
 
 ## Out of scope (v1)
 
-Typography, spacing, image-based extraction. Dark mode, neutrals, semantic colors and alternate
-accent offsets (89, 233 degrees) are planned for v2; say so if asked.
+Typography, spacing, image-based extraction. Neutrals, semantic colors (success/warning/error) and
+alternate accent offsets (89, 233 degrees) are planned for v2; say so if asked.
+
+## Dark theme
+
+Same hue and Fibonacci numbers: background (H, 21, 13), text (H, 5, 100), primary and accent
+unchanged. The label on a primary button is the dark background color. Dark checks the same four
+pairs; its accessible variant raises brightness instead of lowering it. See
+`references/fibonacci_rule.md`.
 
 ## Files
 

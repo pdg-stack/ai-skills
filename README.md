@@ -12,6 +12,7 @@ Or install a single skill:
 
 ```sh
 npx skills add pdg-stack/ai-skills/mbb-resume-builder
+npx skills add pdg-stack/ai-skills/guided-3d-explainer
 npx skills add pdg-stack/ai-skills/fibonacci-color-palette
 ```
 
@@ -20,7 +21,16 @@ npx skills add pdg-stack/ai-skills/fibonacci-color-palette
 | Skill | Description |
 |---|---|
 | [`mbb-resume-builder`](./mbb-resume-builder) | Build or rewrite a resume/CV in the exact style top strategy consulting firms (McKinsey, BCG, Bain) expect, delivered as a one-page `.docx`/`.pdf` plus a reviewer-notes document. |
+| [`guided-3d-explainer`](./guided-3d-explainer) | Explain system design, internet protocols, algorithms and electronics concepts with a plain-language What/Why/When answer, an original step-through interactive visual, and a link to the matching lesson on the author's guided reference sites. |
 | [`fibonacci-color-palette`](./fibonacci-color-palette) | Generate a four-color UI palette (primary, text, background, accent) from the Fibonacci HSB rule, check WCAG contrast, offer an accessible variant, and export CSS, Tailwind, design tokens, Figma variables and an HTML preview. |
+
+### Palette preview
+
+`fibonacci-color-palette` writes an interactive page: copyable pills, contrast scores, a mock
+dashboard and light/dark variants.
+
+![Light, accessible](docs/screenshots/preview_light_accessible.png)
+![Dark, strict](docs/screenshots/preview_dark_strict.png)
 
 ## Repo layout
 
@@ -45,7 +55,13 @@ ai-skills/
 4. If you add `scripts/`, keep them deterministic and document what they do and any side effects (network calls, file writes) in `SKILL.md`. If a script has dependencies, include a `package.json` (or equivalent) inside the skill folder so it's self-contained.
 5. Test the skill locally with a coding agent before publishing.
 6. Add the skill to the table above and to `skills.sh.json`.
-7. Commit, push to `main`, done — no registry submission needed. Once the repo is public, `npx skills add pdg-stack/ai-skills` works immediately, and skills.sh lists it automatically from install telemetry the first time someone installs it.
+7. Follow the branch flow below. No registry submission is needed: once a skill is on `main`, `npx skills add pdg-stack/ai-skills` works, and skills.sh lists it automatically from install telemetry the first time someone installs it.
+
+### Branch flow
+
+`feat/<name>` or `fix/<name>` -> `dev` (work and checks) -> `staging` (local testing by the owner) -> `main` (public; only the owner merges).
+
+Before a change is merged to `staging`: run the skill's checks (for `guided-3d-explainer`, `uv run python guided-3d-explainer/scripts/validate.py --online`), scan for secrets, review the diff, and update the docs. See [docs/guided-3d-explainer-testing.md](docs/guided-3d-explainer-testing.md).
 
 ## Development
 

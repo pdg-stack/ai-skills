@@ -38,3 +38,22 @@ def test_accessible_variant_passes_and_strict_untouched(hue: int) -> None:
     assert {k: v.hex for k, v in strict.items()} == snapshot
     # hue and saturation are preserved
     assert all(fixed[k].h == strict[k].h and fixed[k].s == strict[k].s for k in strict)
+
+
+def test_text_scores_black_and_white() -> None:
+    from contrast import text_scores
+
+    rows = {r["role"]: r for r in text_scores(build_palette(210))}
+    assert rows["background"]["best"] == "black"
+    assert rows["text"]["best"] == "white"
+    assert rows["background"]["black"] > 15
+
+
+@pytest.mark.parametrize("hue", [0, 46, 60, 120, 180, 240, 300])
+def test_dark_theme_accessible_passes(hue: int) -> None:
+    from palette import build_dark_palette
+
+    strict = build_dark_palette(hue)
+    fixed, changes = make_accessible(strict, "dark")
+    assert all(r.passed for r in check_palette(fixed, "dark")), changes
+    assert fixed["background"].hex == strict["background"].hex

@@ -38,6 +38,11 @@ TEXT_BRIGHTNESS = 55.0
 BACKGROUND_SATURATION = 5.0
 BACKGROUND_BRIGHTNESS = 100.0
 ACCENT_OFFSET = 144.0  # next Fibonacci number; 89 and 233 are alternates (v2)
+# Dark theme (Fibonacci numbers again): dark tinted background, light text.
+DARK_BACKGROUND_SATURATION = 21.0
+DARK_BACKGROUND_BRIGHTNESS = 13.0
+DARK_TEXT_SATURATION = 5.0
+DARK_TEXT_BRIGHTNESS = 100.0
 
 ROLES = ("primary", "text", "background", "accent")
 
@@ -149,6 +154,26 @@ def build_palette(hue: float, accent_offset: float = ACCENT_OFFSET) -> dict[str,
         "text": make_color("text", h, TEXT_SATURATION, TEXT_BRIGHTNESS),
         "background": make_color("background", h, BACKGROUND_SATURATION, BACKGROUND_BRIGHTNESS),
         "accent": make_color("accent", h + accent_offset, PRIMARY_SATURATION, PRIMARY_BRIGHTNESS),
+    }
+
+
+def build_dark_palette(hue: float, accent_offset: float = ACCENT_OFFSET) -> dict[str, Color]:
+    """Dark-theme counterpart of ``build_palette`` (same hue, same Fibonacci numbers).
+
+    - background: (H, 21, 13), a dark tint of the brand hue.
+    - text: (H, 5, 100), the light theme's background recipe reused as the text color.
+    - primary and accent: unchanged from the light theme. They are bright, so they stand out on
+      the dark background; the label on a primary button is the dark background color.
+    """
+    light = build_palette(hue, accent_offset)
+    h = float(hue) % 360
+    return {
+        "primary": light["primary"],
+        "text": make_color("text", h, DARK_TEXT_SATURATION, DARK_TEXT_BRIGHTNESS),
+        "background": make_color(
+            "background", h, DARK_BACKGROUND_SATURATION, DARK_BACKGROUND_BRIGHTNESS
+        ),
+        "accent": light["accent"],
     }
 
 
