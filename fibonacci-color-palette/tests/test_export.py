@@ -64,3 +64,14 @@ def test_preview_embeds_all_four_palettes(tmp_path: Path) -> None:
     page = to_preview(210, 'mood "</script>"')
     assert page.count("</script>") == 1  # source text cannot break out of the data script
     assert "{{data}}" not in page and "const DATA = {" in page
+
+
+def test_cli_prints_clickable_link_in_temp_dir(capsys: pytest.CaptureFixture[str]) -> None:
+    import tempfile
+
+    from export import main
+
+    assert main(["--hue", "77"]) == 0
+    link = capsys.readouterr().out.strip().splitlines()[-1]
+    assert link.startswith("file:///") and link.endswith("fibonacci_palette_preview.html")
+    assert Path(tempfile.gettempdir()).resolve().as_uri().lower() in link.lower()

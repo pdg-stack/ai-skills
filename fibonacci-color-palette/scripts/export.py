@@ -13,13 +13,14 @@ Writes snake_case files into ``--out-dir``:
 <variant> is ``strict`` or ``accessible``.
 
 Example:
-    python export.py --hue 210 --out-dir palette_out
+    python export.py --hue 210      # prints a file:// link to the preview (files go to a temp dir)
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import tempfile
 from dataclasses import asdict
 from pathlib import Path
 
@@ -183,7 +184,12 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--hex", dest="hex_color")
     group.add_argument("--mood")
     parser.add_argument("--seed", type=int)
-    parser.add_argument("--out-dir", type=Path, default=Path("palette_out"))
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=None,
+        help="where to write files (default: a temp folder, so no project folder is cluttered)",
+    )
     args = parser.parse_args(argv)
     hue = resolve_hue(args.hue, args.hex_color, args.mood, args.seed)
     if args.hex_color:
@@ -192,8 +198,10 @@ def main(argv: list[str] | None = None) -> int:
         source = f'mood "{args.mood}"'
     else:
         source = f"hue {hue:.0f}"
-    for path in write_all(hue, args.out_dir, source):
-        print(path)
+    out_dir = args.out_dir or Path(tempfile.gettempdir()) / f"fibonacci_palette_{hue:.0f}"
+    write_all(hue, out_dir, source)
+    # A file:// link the user can click to open the interactive preview in a browser.
+    print((out_dir / "fibonacci_palette_preview.html").resolve().as_uri())
     return 0
 
 
