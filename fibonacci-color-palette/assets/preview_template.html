@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fibonacci palette (hue {{hue}})</title>
-<meta name="claude:search" content="Interactive color palette report generated from the Fibonacci HSB rule. Shows four colors (primary, text, background, accent) as pills with copyable codes, WCAG contrast scores, a mock usage dashboard and light and dark variants. Tabs and export buttons. Also called a brand color palette or design tokens preview.">
+<title>Fibonacci Color Palette</title>
+<meta name="claude:search" content="Interactive color palette report generated from the Fibonacci HSB rule. Shows four colors (primary, text, background, accent) as pills with copyable codes, WCAG contrast scores with light and dark comparison, and clickable mock apps (desktop dashboard, mobile app, article page). Tabs and export buttons for PNG, JPG, PDF and HTML. Also called a brand color palette or design tokens preview.">
 <style>
   :root { --ink: #1c1c1e; --muted: #6b6b70; --line: #e3e3e6; --chrome: #f6f6f8; }
   * { box-sizing: border-box; }
@@ -17,7 +17,7 @@
   .headrow, .sechead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .sec { margin-top: 26px; }
   .sechead { margin-bottom: 4px; }
-  .row { display: inline-flex; gap: 8px; align-items: center; }
+  .row { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
 
   /* Controls */
@@ -25,25 +25,34 @@
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
   .seg button { border: 0; background: transparent; padding: 7px 14px; font: inherit; cursor: pointer; color: var(--ink); }
   .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .seg.icons button { width: 42px; padding: 0; height: 34px; display: inline-flex; align-items: center; justify-content: center; }
+  .seg.small button { padding: 4px 12px; font-size: 13px; }
   .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; }
   .btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); display: inline-flex; gap: 6px; align-items: center; }
   .btn:hover, .icon-btn:hover { border-color: var(--ink); }
   .icon-btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 34px; height: 32px; cursor: pointer; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
-  .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .icon-btn.wide { width: auto; padding: 0 12px; gap: 6px; height: 34px; font: inherit; font-size: 14px; }
   button:focus-visible { outline: 3px solid #4a90e2; outline-offset: 2px; }
 
   /* Export menu */
   .exp { position: relative; display: inline-flex; }
-  .menu { display: none; position: absolute; right: 0; top: 38px; z-index: 20; min-width: 150px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .menu { display: none; position: absolute; right: 0; top: 38px; z-index: 30; min-width: 150px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
   .menu.open { display: block; }
   .menu button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 7px 10px; border-radius: 6px; font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); }
   .menu button:hover { background: var(--chrome); }
 
-  /* Tabs */
-  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 14px; overflow-x: auto; }
+  /* Sticky tabs + palette strip */
+  .sticky { position: sticky; top: 0; z-index: 25; background: var(--chrome); margin: 14px -20px 0; padding: 0 20px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
   .tab { border: 0; background: transparent; padding: 10px 16px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
   .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .strip { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .strip[hidden] { display: none; }
+  .mini { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px 2px 3px; font: 12px ui-monospace, Consolas, monospace; cursor: pointer; color: var(--ink); white-space: nowrap; }
+  .mini i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); display: inline-block; }
+  .mini:hover { border-color: var(--ink); }
+  .strip small { margin-left: auto; color: var(--muted); white-space: nowrap; padding-left: 8px; }
   .panel { display: none; }
   .panel.active, .all .panel { display: block; }
   .stamp { display: none; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
@@ -79,72 +88,127 @@
   .meaning .is::marker { color: #137333; } .meaning .not::marker { color: #b3261e; }
   .meaning h4 { font-size: 11px; margin: 6px 0 0; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 
-  /* Mock dashboard (all colors come from the palette variables) */
-  .frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--page); color: var(--text); display: grid; grid-template-columns: 190px 1fr; min-height: 470px; }
+  /* Mock apps: every color comes from the palette variables set on #stage */
+  .stage { background: var(--page); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-height: 500px; }
+  .stage button { font-family: inherit; }
+  .app { display: grid; grid-template-columns: 180px 1fr; border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; background: var(--page); min-height: 470px; }
   .side { background: var(--card); padding: 16px 12px; border-right: 1px solid var(--edge); }
   .logo { font-weight: 800; display: flex; gap: 8px; align-items: center; margin-bottom: 18px; }
   .logo i { width: 22px; height: 22px; border-radius: 7px; background: var(--primary); display: inline-block; }
-  .nav { padding: 8px 10px; border-radius: 8px; margin-bottom: 4px; font-size: 14px; }
+  .nav { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--text); padding: 8px 10px; border-radius: 8px; margin-bottom: 4px; font-size: 14px; cursor: pointer; }
+  .nav:hover { background: var(--edge); }
   .nav.on { background: var(--primary); color: var(--onprimary); font-weight: 600; }
   .content { padding: 18px; min-width: 0; }
   .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .top h3 { margin: 0; font-size: 18px; }
-  .mbtn { border: 0; border-radius: 8px; padding: 8px 14px; font: 600 14px inherit; background: var(--primary); color: var(--onprimary); }
+  .mbtn { border: 0; border-radius: 8px; padding: 8px 14px; font-size: 14px; font-weight: 600; background: var(--primary); color: var(--onprimary); cursor: pointer; }
+  .mbtn:hover { filter: brightness(1.06); }
   .mbtn.ghost { background: transparent; color: var(--text); border: 1px solid var(--edge); }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .mbtn.on { background: var(--primary); color: var(--onprimary); border-color: transparent; }
+  .mbtn.sm { padding: 4px 10px; font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
   .kpi { background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 12px; }
   .kpi small { opacity: .75; } .kpi b { display: block; font-size: 24px; }
   .badge { display: inline-block; border-radius: 99px; padding: 1px 9px; font-size: 12px; font-weight: 700; background: var(--accent); color: var(--onaccent); }
   .chart { background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 12px; }
-  .bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 8px; }
-  .bars span { flex: 1; background: var(--primary); border-radius: 6px 6px 0 0; }
-  .bars span.hi { background: var(--accent); }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-top: 8px; }
+  .bars span { flex: 1; background: var(--primary); border-radius: 6px 6px 0 0; cursor: pointer; }
+  .bars span:hover, .bars span.hi { background: var(--accent); }
   .legend { font-size: 12px; margin-top: 8px; display: flex; gap: 14px; opacity: .85; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
   .mock table { margin-top: 12px; } .mock th, .mock td { border-color: var(--edge); }
   .mock th { color: var(--text); opacity: .7; }
-  .link { color: var(--primary); text-decoration: underline; }
+  .link { color: var(--primary); text-decoration: underline; cursor: pointer; background: none; border: 0; padding: 0; font-size: inherit; }
+  .prog { height: 8px; border-radius: 99px; background: var(--edge); overflow: hidden; min-width: 90px; }
+  .prog i { display: block; height: 100%; background: var(--primary); }
+  .field { display: block; width: 100%; max-width: 360px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--edge); background: var(--card); color: var(--text); font: inherit; }
+  .field:focus { outline: 3px solid var(--primary); outline-offset: 1px; }
+  .sw { width: 42px; height: 24px; border-radius: 99px; border: 1px solid var(--edge); background: var(--edge); position: relative; cursor: pointer; padding: 0; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--card); border: 1px solid var(--edge); transition: .15s; }
+  .sw[aria-checked="true"] { background: var(--primary); border-color: var(--primary); }
+  .sw[aria-checked="true"]::after { left: 20px; background: var(--onprimary); }
+  .setrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--edge); }
+  .stack > * + * { margin-top: 12px; }
+  /* Mobile skin */
+  .phone { width: 340px; max-width: 100%; margin: 0 auto; border: 9px solid var(--text); border-radius: 36px; overflow: hidden; background: var(--page); display: flex; flex-direction: column; min-height: 560px; }
+  .pbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--edge); }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .pbody { padding: 14px; flex: 1; }
+  .ptabs { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1px solid var(--edge); }
+  .ptab { border: 0; background: transparent; color: var(--text); padding: 10px 0; font-size: 12px; opacity: .7; cursor: pointer; border-top: 3px solid transparent; }
+  .ptab.on { opacity: 1; font-weight: 700; border-top-color: var(--primary); }
+  .alert { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--edge); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px; }
+  .x { border: 0; background: transparent; color: var(--text); font-size: 18px; cursor: pointer; }
+  /* Content skin */
+  .site { max-width: 760px; margin: 0 auto; }
+  .snav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--edge); }
+  .snav nav { display: flex; gap: 16px; font-size: 14px; }
+  .hero { padding: 26px 0 8px; }
+  .hero h1 { font-size: 32px; line-height: 1.15; margin: 8px 0; }
+  .lead { font-size: 17px; margin: 0 0 14px; opacity: .85; }
+  .site article h3 { margin: 22px 0 6px; font-size: 20px; }
+  .site p { margin: 0 0 12px; }
+  .site blockquote { margin: 14px 0; padding: 8px 14px; border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 8px 8px 0; }
+  .tagrow { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 18px; }
+  .subscribe { display: flex; gap: 8px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 14px; align-items: center; }
+  .site details { border-bottom: 1px solid var(--edge); padding: 10px 0; }
+  .site summary { cursor: pointer; font-weight: 600; }
+
+  /* Copy icons (hidden in exported files) */
+  .ic { display: inline-flex; vertical-align: middle; margin-left: 6px; color: var(--muted); }
+  .ic svg { width: 13px; height: 13px; }
+  .cp { border: 0; background: transparent; padding: 0; color: inherit; cursor: pointer; font: inherit; }
+  .cp:hover, .chip:hover .ic, .mini:hover .ic, .cp:hover .ic { color: var(--ink); }
+  .cp:hover { text-decoration: underline; }
+  .exporting .ic { display: none; }
+  .btn svg.i { width: 14px; height: 14px; }
+
+  /* Footer */
+  .foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); text-align: center; }
+  .foot a { color: var(--ink); font-weight: 600; }
+  .foot .links { display: flex; gap: 8px 18px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
 
   /* Copy toast */
   #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; }
   #toast.show { opacity: 1; transform: translateX(-50%); }
 
-  /* Print / PDF: always the full report (or one section in only-mode) */
+  /* Print (Ctrl+P): the full report, every tab */
   @page { margin: 10mm; }
   @media print {
     .noexport { display: none !important; }
     body { background: #fff; }
     main { padding: 0; max-width: none; }
     .panel { display: block !important; }
-    .card, .frame, .meaning > div { break-inside: avoid; }
-    body.only-mode .sec:not(.only), body.only-mode .pagehead { display: none !important; }
+    .card, .stage, .meaning > div { break-inside: avoid; }
     .stamp { display: block; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
-  @media (max-width: 640px) { .frame { grid-template-columns: 1fr; } .side { display: none; } }
+  @media (max-width: 640px) { .app { grid-template-columns: 1fr; } .side { display: none; } }
 </style>
 </head>
 <body>
 <main id="report">
-  <div class="pagehead">
+  <div class="pagehead" id="pagehead">
     <div class="headrow">
-      <div><h1>Fibonacci palette</h1><p class="sub" id="source"></p></div>
+      <div><h1>Fibonacci Color Palette</h1><p class="sub" id="source"></p></div>
       <span class="exp" data-export="full"></span>
     </div>
     <p class="note" id="variant-note"></p>
   </div>
 
   <div class="controls noexport" role="group" aria-label="Palette options">
-    <span><span class="lbl">Theme</span><button class="icon-btn" id="theme-btn"></button></span>
+    <span><span class="lbl">Theme</span><span class="seg icons" id="seg-theme" role="group" aria-label="Theme"></span></span>
     <span><span class="lbl">Variant</span><span class="seg" id="seg-variant"></span></span>
   </div>
 
-  <nav class="tabs noexport" role="tablist" aria-label="Sections">
-    <button class="tab" role="tab" data-tab="palette">Palette</button>
-    <button class="tab" role="tab" data-tab="contrast">Contrast</button>
-    <button class="tab" role="tab" data-tab="dashboard">Dashboard</button>
-    <button class="tab" role="tab" data-tab="compare">Light vs dark</button>
-  </nav>
+  <div class="sticky noexport" id="sticky">
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="palette">Palette</button>
+      <button class="tab" role="tab" data-tab="contrast">Contrast</button>
+      <button class="tab" role="tab" data-tab="dashboard">Mock apps</button>
+    </nav>
+    <div class="strip" id="strip" aria-label="Current palette"></div>
+  </div>
 
   <div class="panel" data-tab="palette" role="tabpanel">
     <section class="sec" id="sec-palette">
@@ -169,6 +233,12 @@
       <div class="stamp"></div>
       <div class="card"><table id="pairs"></table><ul class="changes" id="changes"></ul></div>
     </section>
+    <section class="sec" id="sec-compare">
+      <div class="sechead"><h2>Light vs dark, strict vs accessible</h2>
+        <span class="row noexport"><button class="btn" id="copy-compare">Copy as text</button><span class="exp" data-export="sec-compare"></span></span></div>
+      <p class="note">Every contrast pair in all four palettes.</p>
+      <div class="card"><table id="compare"></table></div>
+    </section>
     <section class="sec" id="sec-scores">
       <div class="sechead"><h2>Black and white text on each color</h2><span class="row noexport"><span class="exp" data-export="sec-scores"></span></span></div>
       <p class="note">What plain black or white text scores on every palette color. Higher is easier to read.</p>
@@ -179,32 +249,37 @@
 
   <div class="panel" data-tab="dashboard" role="tabpanel">
     <section class="sec" id="sec-dashboard">
-      <div class="sechead"><h2>Example: usage dashboard</h2><span class="row noexport"><span class="exp" data-export="sec-dashboard"></span></span></div>
-      <p class="note">A simple wireframe with the selected palette applied. Numbers are sample data. Panel backgrounds are tints derived from the palette, not extra colors.</p>
+      <div class="sechead"><h2>Mock apps</h2>
+        <span class="row noexport"><span class="seg small" id="seg-skin"></span><span class="exp" data-export="sec-dashboard"></span></span></div>
+      <p class="note">Click around: nav, period buttons, chart bars, switches, alerts and the FAQ all work. Numbers are sample data. Panel backgrounds are tints derived from the palette, not extra colors.</p>
       <div class="stamp"></div>
-      <div class="frame mock" id="frame" aria-label="Example dashboard"></div>
+      <div class="stage mock" id="stage" aria-label="Example app"></div>
     </section>
   </div>
 
-  <div class="panel" data-tab="compare" role="tabpanel">
-    <section class="sec" id="sec-compare">
-      <div class="sechead"><h2>Light vs dark, strict vs accessible</h2>
-        <span class="row noexport"><button class="btn" id="copy-compare">Copy as text</button><span class="exp" data-export="sec-compare"></span></span></div>
-      <p class="note">Every contrast pair in all four palettes.</p>
-      <div class="card"><table id="compare"></table></div>
-    </section>
-  </div>
+  <footer class="foot" id="footer">
+    <div>Fibonacci Color Palette is an open-source skill by <a href="https://github.com/pdg-stack" target="_blank" rel="noopener">pdg-stack</a>.</div>
+    <div class="links">
+      <a href="https://github.com/pdg-stack/ai-skills/tree/main/fibonacci-color-palette#readme" target="_blank" rel="noopener">About this skill (README)</a>
+      <a href="https://github.com/pdg-stack/ai-skills" target="_blank" rel="noopener">All skills on GitHub</a>
+      <a href="https://github.com/pdg-stack/ai-skills" target="_blank" rel="noopener">&#9733; Star the repo</a>
+    </div>
+    <div>Released under the MIT License: free to use, copy, modify and share. Please keep this attribution.</div>
+  </footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const DATA = {{data}};
 const ROLES = ["primary", "text", "background", "accent"];
-const state = { theme: "light", variant: "strict", tab: "palette" };
+const state = { theme: "light", variant: "strict", tab: "palette", skin: "desktop" };
+const mock = { nav: "usage", period: 30, mtab: "home", sw: { email: true, digest: false }, dismissed: [], subscribed: false };
 
-const ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>';
-const ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-const ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const I = (d) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICON_DL = I('<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/>');
+const ICON_SUN = I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+const IC = `<span class="ic">${'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'}</span>`;
+const ICON_MOON = I('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
 
 const PAIR_LABEL = {
   text_on_background: "Body text on the page",
@@ -264,7 +339,7 @@ function pairsText() {
 }
 function reportText() {
   const v = cur();
-  const lines = [`Fibonacci palette, hue ${DATA.hue}, ${state.theme} theme, ${state.variant} variant`, ""];
+  const lines = [`Fibonacci Color Palette, hue ${DATA.hue}, ${state.theme} theme, ${state.variant} variant`, ""];
   ROLES.forEach((r) => { const c = v.colors[r]; lines.push(`${r}: ${c.hex}  ${fmt(c, "rgb")}  ${fmt(c, "hsl")}  ${fmt(c, "hsb")}`); });
   lines.push("", "Contrast", pairsText(), "", "Black and white text");
   v.scores.forEach((s) => lines.push(`on ${s.role} ${s.hex}: white ${s.white}:1, black ${s.black}:1, best ${s.best}`));
@@ -290,10 +365,16 @@ function renderPills() {
     const c = v.colors[r];
     return `<div class="pill-wrap">
       <button class="pill" style="background:${c.hex}" data-copy="${c.hex}" aria-label="Copy ${r} ${c.hex}"></button>
-      <div class="pname">${r}</div><div class="phex">${c.hex}</div>
-      <div class="chips">${["rgb", "hsl", "hsb"].map((k) => `<button class="chip" data-copy="${fmt(c, k)}">${fmt(c, k)}</button>`).join("")}</div>
+      <div class="pname">${r}</div><button class="cp phex" data-copy="${c.hex}" title="Copy ${c.hex}">${c.hex}${IC}</button>
+      <div class="chips">${["rgb", "hsl", "hsb"].map((k) => `<button class="chip" data-copy="${fmt(c, k)}" title="Copy">${fmt(c, k)}${IC}</button>`).join("")}</div>
       <div class="prole">${ROLE_DESC[r]}</div></div>`;
   }).join("");
+}
+function renderStrip() {
+  const strip = document.getElementById("strip");
+  strip.hidden = state.tab === "palette"; // the full pills are already on the Palette tab
+  strip.innerHTML = ROLES.map((r) => `<button class="mini" data-copy="${hex(r)}" title="Copy ${r} ${hex(r)}"><i style="background:${hex(r)}"></i>${r} ${hex(r)}${IC}</button>`).join("") +
+    `<small>${state.theme} · ${state.variant}</small>`;
 }
 function renderPairs() {
   const v = cur();
@@ -301,7 +382,7 @@ function renderPairs() {
     `<tr><th>Pair</th><th>Preview</th><th>Ratio</th><th>Needs</th><th>Result</th></tr>` +
     v.pairs.map((p) => `<tr><td>${PAIR_LABEL[p.pair]}</td>
       <td><span class="sample" style="background:${hex(p.background)};color:${hex(p.foreground)}">Aa 123</span></td>
-      <td><button class="chip" data-copy="${p.ratio}:1">${p.ratio}:1</button></td><td>${p.required}:1</td>
+      <td><button class="chip" data-copy="${p.ratio}:1" title="Copy">${p.ratio}:1${IC}</button></td><td>${p.required}:1</td>
       <td class="${p.passed ? "ok" : "bad"}">${p.passed ? "Pass" : "Fail"} ${tag(p.aaa, "AAA", "not AAA")}</td></tr>`).join("");
   document.getElementById("changes").innerHTML = v.changes.map((c) => `<li>${c}</li>`).join("");
 }
@@ -312,43 +393,14 @@ function renderScores() {
     v.scores.map((s) => {
       const cell = (name, ratio) => `<span class="sample" style="background:${s.hex};color:${name === "white" ? "#fff" : "#000"};border:1px solid rgba(0,0,0,.12)">Aa</span>
         ${ratio}:1 ${tag(ratio >= 4.5, "AA", ratio >= 3 ? "large only" : "fail")}`;
-      return `<tr><td><span class="dot" style="background:${s.hex}"></span> <b style="text-transform:capitalize">${s.role}</b> <span class="phex" style="font-size:12px">${s.hex}</span></td>
+      return `<tr><td><span class="dot" style="background:${s.hex}"></span> <b style="text-transform:capitalize">${s.role}</b> <button class="cp phex" style="font-size:12px" data-copy="${s.hex}" title="Copy ${s.hex}">${s.hex}${IC}</button></td>
         <td>${cell("white", s.white)}</td><td>${cell("black", s.black)}</td><td><b>${s.best}</b></td></tr>`;
     }).join("");
-}
-function renderMock() {
-  const dark = state.theme === "dark";
-  const f = document.getElementById("frame");
-  const set = (k, val) => f.style.setProperty(k, val);
-  set("--text", hex("text")); set("--primary", hex("primary")); set("--accent", hex("accent"));
-  set("--onprimary", dark ? hex("background") : hex("text"));
-  set("--onaccent", dark ? hex("background") : hex("text"));
-  set("--card", dark ? `color-mix(in srgb, ${hex("background")}, ${hex("text")} 7%)` : hex("background"));
-  set("--page", dark ? hex("background") : `color-mix(in srgb, ${hex("background")}, ${hex("text")} 6%)`);
-  set("--edge", `color-mix(in srgb, ${hex("background")}, ${hex("text")} 20%)`);
-  const bars = [38, 52, 44, 61, 58, 72, 66, 80, 74, 92, 70, 85];
-  f.innerHTML = `
-    <aside class="side"><div class="logo"><i></i> Acme</div>
-      <div class="nav on">Usage</div><div class="nav">Projects</div><div class="nav">Billing</div><div class="nav">Settings</div></aside>
-    <div class="content">
-      <div class="top"><h3>Usage overview</h3><div><button class="mbtn ghost">Last 30 days</button> <button class="mbtn">Export</button></div></div>
-      <div class="kpis">
-        <div class="kpi"><small>API calls</small><b>1.28M</b><span class="badge">+12%</span></div>
-        <div class="kpi"><small>Active users</small><b>8,431</b><span class="badge">+4%</span></div>
-        <div class="kpi"><small>Storage</small><b>62 GB</b><small>of 100 GB</small></div>
-      </div>
-      <div class="chart"><b>Requests per week</b>
-        <div class="bars">${bars.map((h, i) => `<span class="${i === 9 ? "hi" : ""}" style="height:${h}%"></span>`).join("")}</div>
-        <div class="legend"><span><i style="background:var(--primary)"></i>Requests</span><span><i style="background:var(--accent)"></i>Peak week</span></div></div>
-      <table><tr><th>Project</th><th>Calls</th><th>Status</th></tr>
-        <tr><td><span class="link">billing-api</span></td><td>412k</td><td><span class="badge">Healthy</span></td></tr>
-        <tr><td><span class="link">search-service</span></td><td>356k</td><td><span class="badge">Healthy</span></td></tr></table>
-    </div>`;
 }
 function renderMeaning() {
   const v = cur();
   document.getElementById("meaning").innerHTML = ROLES.map((r) => `<div class="card">
-    <h3><span class="dot" style="background:${v.colors[r].hex}"></span>${r} <span class="phex" style="font-size:12px">${v.colors[r].hex}</span></h3>
+    <h3><span class="dot" style="background:${v.colors[r].hex}"></span>${r} <button class="cp phex" style="font-size:12px" data-copy="${v.colors[r].hex}" title="Copy ${v.colors[r].hex}">${v.colors[r].hex}${IC}</button></h3>
     <h4>Represents</h4><ul>${MEANING[r].is.map((t) => `<li class="is">${t}</li>`).join("")}</ul>
     <h4>Does not represent</h4><ul>${MEANING[r].not.map((t) => `<li class="not">${t}</li>`).join("")}</ul></div>`).join("");
 }
@@ -359,6 +411,127 @@ function renderCompare() {
       `<td class="${p.passed ? "ok" : "bad"}">${p.ratio}:1 ${p.passed ? "&#10003;" : "&#10007;"}</td>`).join("")}</tr>`).join("");
 }
 
+/* ---------------- mock apps (interactive) ---------------- */
+const PERIODS = {
+  7: { calls: "312k", users: "2,104", unit: "Day", bars: [30, 45, 38, 60, 52, 70, 64] },
+  30: { calls: "1.28M", users: "8,431", unit: "Week", bars: [38, 52, 44, 61, 58, 72, 66, 80, 74, 92, 70, 85] },
+  90: { calls: "3.9M", users: "19,870", unit: "Week", bars: [30, 34, 41, 38, 46, 52, 49, 58, 55, 63, 60, 71, 68, 77, 74, 88, 82, 95] },
+};
+const PROJECTS = [["billing-api", 82], ["search-service", 64], ["auth-gateway", 41], ["media-worker", 23]];
+const sw = (key, label) => `<div class="setrow"><span>${label}</span><button class="sw" role="switch" aria-checked="${mock.sw[key]}" data-act="sw" data-v="${key}" aria-label="${label}"></button></div>`;
+const barsHtml = (p) => PERIODS[p].bars.map((h, i, a) => `<span class="${i === a.length - 4 ? "hi" : ""}" style="height:${h}%" title="${PERIODS[p].unit} ${i + 1}: ${Math.round(h * 13)}k requests" data-act="bar" data-v="${PERIODS[p].unit} ${i + 1}: ${Math.round(h * 13)}k requests"></span>`).join("");
+
+function deskView() {
+  const P = PERIODS[mock.period];
+  if (mock.nav === "projects") return `<div class="top"><h3>Projects</h3><button class="mbtn" data-act="demo" data-v="New project">New project</button></div>
+    <table><tr><th>Project</th><th>Quota used</th><th>Status</th></tr>${PROJECTS.map(([n, p]) =>
+    `<tr><td><button class="link" data-act="demo" data-v="Open ${n}">${n}</button></td><td><div class="prog"><i style="width:${p}%"></i></div> ${p}%</td><td><span class="badge">Healthy</span></td></tr>`).join("")}</table>`;
+  if (mock.nav === "billing") return `<div class="top"><h3>Billing</h3></div>
+    <div class="kpi" style="margin:16px 0"><small>Team plan</small><b>$49 / month</b><button class="mbtn sm" data-act="demo" data-v="Upgrade">Upgrade</button></div>
+    <table><tr><th>Invoice</th><th>Date</th><th>Status</th></tr>${[["INV-1042", "Nov 30"], ["INV-1031", "Oct 31"], ["INV-1019", "Sep 30"]].map(([n, d]) =>
+    `<tr><td><button class="link" data-act="demo" data-v="Download ${n}">${n}</button></td><td>${d}</td><td><span class="badge">Paid</span></td></tr>`).join("")}</table>`;
+  if (mock.nav === "settings") return `<div class="top"><h3>Settings</h3></div><div class="stack" style="margin-top:14px">
+    <label>Workspace name<br><input class="field" value="Acme Inc"></label>${sw("email", "Email alerts")}${sw("digest", "Weekly digest")}
+    <button class="mbtn" data-act="demo" data-v="Saved (demo only)">Save changes</button></div>`;
+  return `<div class="top"><h3>Usage overview</h3><div>${[7, 30, 90].map((p) =>
+    `<button class="mbtn sm ${mock.period === p ? "on" : "ghost"}" data-act="period" data-v="${p}">${p}d</button>`).join(" ")}</div></div>
+    <div class="kpis"><div class="kpi"><small>API calls</small><b>${P.calls}</b><span class="badge">+12%</span></div>
+      <div class="kpi"><small>Active users</small><b>${P.users}</b><span class="badge">+4%</span></div>
+      <div class="kpi"><small>Storage</small><b>62 GB</b><small>of 100 GB</small></div></div>
+    <div class="chart"><b>Requests per ${P.unit.toLowerCase()}</b><div class="bars">${barsHtml(mock.period)}</div>
+      <div class="legend"><span><i style="background:var(--primary)"></i>Requests</span><span><i style="background:var(--accent)"></i>Peak / hovered</span></div></div>
+    <table><tr><th>Project</th><th>Calls</th><th>Status</th></tr>
+      <tr><td><button class="link" data-act="demo" data-v="Open billing-api">billing-api</button></td><td>412k</td><td><span class="badge">Healthy</span></td></tr>
+      <tr><td><button class="link" data-act="demo" data-v="Open search-service">search-service</button></td><td>356k</td><td><span class="badge">Healthy</span></td></tr></table>`;
+}
+function skinDesktop() {
+  const nav = [["usage", "Usage"], ["projects", "Projects"], ["billing", "Billing"], ["settings", "Settings"]];
+  return `<div class="app"><aside class="side"><div class="logo"><i></i> Acme</div>${nav.map(([k, l]) =>
+    `<button class="nav ${mock.nav === k ? "on" : ""}" data-act="nav" data-v="${k}">${l}</button>`).join("")}</aside>
+    <div class="content">${deskView()}</div></div>`;
+}
+function skinMobile() {
+  const tabs = [["home", "Home"], ["usage", "Usage"], ["alerts", "Alerts"], ["profile", "Profile"]];
+  const alerts = [["a1", "Storage at 62%"], ["a2", "New sign-in from Berlin"], ["a3", "Invoice INV-1042 paid"]].filter(([id]) => !mock.dismissed.includes(id));
+  let body = "";
+  if (mock.mtab === "home") body = `<div class="stack"><div><b style="font-size:18px">Good morning</b><br><small>Here is your usage</small></div>
+    <div class="kpis" style="grid-template-columns:1fr 1fr;margin:0"><div class="kpi"><small>API calls</small><b>1.28M</b><span class="badge">+12%</span></div><div class="kpi"><small>Users</small><b>8,431</b><span class="badge">+4%</span></div></div>
+    <div class="chart"><b>This month</b><div class="bars" style="height:80px">${barsHtml(30)}</div></div>
+    <button class="mbtn" style="width:100%" data-act="demo" data-v="Add project">Add project</button></div>`;
+  if (mock.mtab === "usage") body = `<div class="stack"><b style="font-size:18px">Projects</b>${PROJECTS.map(([n, p]) =>
+    `<div class="kpi"><button class="link" data-act="demo" data-v="Open ${n}">${n}</button><div class="prog" style="margin-top:8px"><i style="width:${p}%"></i></div><small>${p}% of quota</small></div>`).join("")}</div>`;
+  if (mock.mtab === "alerts") body = `<div class="stack"><b style="font-size:18px">Alerts</b>${alerts.length ? alerts.map(([id, t]) =>
+    `<div class="alert"><span>${t}</span><button class="x" data-act="dismiss" data-v="${id}" aria-label="Dismiss">&times;</button></div>`).join("") : "<p>You are all caught up.</p>"}</div>`;
+  if (mock.mtab === "profile") body = `<div class="stack"><div style="display:flex;gap:12px;align-items:center"><span class="avatar" style="width:48px;height:48px"></span><div><b>Sam Rivera</b><br><small>sam@acme.test</small></div></div>
+    ${sw("email", "Push notifications")}${sw("digest", "Weekly digest")}<button class="mbtn ghost" style="width:100%" data-act="demo" data-v="Signed out (demo)">Sign out</button></div>`;
+  return `<div class="phone"><div class="pbar"><b>Acme</b><span class="avatar"></span></div><div class="pbody">${body}</div>
+    <div class="ptabs">${tabs.map(([k, l]) => `<button class="ptab ${mock.mtab === k ? "on" : ""}" data-act="mtab" data-v="${k}">${l}</button>`).join("")}</div></div>`;
+}
+function skinContent() {
+  return `<div class="site"><header class="snav"><b>Acme Journal</b><nav><button class="link" style="text-decoration:none;color:var(--text)">Articles</button><button class="link" style="text-decoration:none;color:var(--text)">Pricing</button><button class="link" style="text-decoration:none;color:var(--text)">About</button></nav>
+    <button class="mbtn sm" data-act="demo" data-v="Sign up (demo)">Sign up</button></header>
+    <section class="hero"><span class="badge">New</span><h1>Readable color, built on Fibonacci numbers</h1>
+      <p class="lead">A palette that feels related without being the same: one hue, a few honest numbers, and contrast you can measure.</p>
+      <button class="mbtn" data-act="demo" data-v="Get started (demo)">Get started</button> <button class="mbtn ghost" data-act="demo" data-v="Docs (demo)">Read the docs</button></section>
+    <article><h3>Why contrast matters</h3>
+      <p>Body copy sets the tone of a page. When text color and background sit too close together, people squint, skim and leave. A ratio of 4.5 to 1 is the usual floor for normal text, and it is a floor, not a goal.</p>
+      <blockquote>Color is a promise: the brand color says "act here", the accent says "look here".</blockquote>
+      <p>Links should be easy to spot inside a paragraph, such as <button class="link" data-act="demo" data-v="Link (demo)">this one</button>, and headings should clearly outrank the text under them.</p>
+      <div class="tagrow"><span class="badge">Design</span><span class="badge">Accessibility</span><span class="badge">Color</span></div></article>
+    <div class="subscribe">${mock.subscribed ? "<b>Thanks! You are on the list (demo).</b>" :
+      `<input class="field" id="mail" placeholder="you@example.com" style="flex:1;min-width:180px" aria-label="Email"><button class="mbtn" data-act="subscribe">Subscribe</button>`}</div>
+    <h3 style="margin-top:22px">FAQ</h3>
+    <details><summary>Can I use the accent for buttons?</summary><p>Yes for a secondary action. Keep the primary for the main one.</p></details>
+    <details><summary>Why is strict different from accessible?</summary><p>Strict follows the rule exactly. Accessible nudges brightness only as far as WCAG AA needs.</p></details></div>`;
+}
+let mockAll = false; // true while exporting: show every skin, one after another
+function renderMock() {
+  const dark = state.theme === "dark";
+  const f = document.getElementById("stage");
+  const set = (k, val) => f.style.setProperty(k, val);
+  set("--text", hex("text")); set("--primary", hex("primary")); set("--accent", hex("accent"));
+  set("--onprimary", dark ? hex("background") : hex("text"));
+  set("--onaccent", dark ? hex("background") : hex("text"));
+  set("--card", dark ? `color-mix(in srgb, ${hex("background")}, ${hex("text")} 7%)` : hex("background"));
+  set("--page", dark ? hex("background") : `color-mix(in srgb, ${hex("background")}, ${hex("text")} 6%)`);
+  set("--edge", `color-mix(in srgb, ${hex("background")}, ${hex("text")} 20%)`);
+  const skin = { desktop: skinDesktop, mobile: skinMobile, content: skinContent };
+  f.innerHTML = mockAll
+    ? Object.entries(skin).map(([k, fn]) => `<h3 style="margin:${k === "desktop" ? 0 : 22}px 0 10px;text-transform:capitalize">${k} view</h3>${fn()}`).join("")
+    : skin[state.skin]();
+}
+document.getElementById("stage").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const a = t.dataset.act, v = t.dataset.v;
+  if (a === "bar" || a === "demo") { toast(v); return; }
+  if (a === "nav") mock.nav = v;
+  else if (a === "period") mock.period = Number(v);
+  else if (a === "mtab") mock.mtab = v;
+  else if (a === "sw") mock.sw[v] = !mock.sw[v];
+  else if (a === "dismiss") mock.dismissed.push(v);
+  else if (a === "subscribe") { mock.subscribed = true; }
+  renderMock();
+});
+
+function iconSeg(id, items, key, label) {
+  const el = document.getElementById(id); el.innerHTML = "";
+  items.forEach(([val, svg, name]) => {
+    const b = document.createElement("button");
+    b.innerHTML = svg; b.title = name; b.setAttribute("aria-label", name);
+    b.setAttribute("aria-pressed", state[key] === val);
+    b.onclick = () => { state[key] = val; render(); };
+    el.appendChild(b);
+  });
+}
+function textSeg(id, items, key) {
+  const el = document.getElementById(id); el.innerHTML = "";
+  items.forEach(([val, label]) => {
+    const b = document.createElement("button");
+    b.textContent = label; b.setAttribute("aria-pressed", state[key] === val);
+    b.onclick = () => { state[key] = val; render(); };
+    el.appendChild(b);
+  });
+}
 function render() {
   document.getElementById("source").textContent = `From ${DATA.source} (hue ${DATA.hue} degrees)`;
   document.getElementById("variant-note").textContent =
@@ -367,34 +540,25 @@ function render() {
       : "Accessible: only brightness is adjusted, as little as needed to pass WCAG AA. Hue and saturation are kept.") +
     ` Showing the ${state.theme} theme.`;
   document.querySelectorAll(".stamp").forEach((s) => (s.textContent = `${state.theme} theme · ${state.variant} variant · hue ${DATA.hue}`));
-  // theme icon: shows the mode you would switch to
-  const tb = document.getElementById("theme-btn");
-  tb.innerHTML = state.theme === "light" ? ICON_MOON : ICON_SUN;
-  tb.setAttribute("aria-label", `Switch to ${state.theme === "light" ? "dark" : "light"} theme`);
-  tb.title = tb.getAttribute("aria-label");
-  const seg = document.getElementById("seg-variant"); seg.innerHTML = "";
-  [["strict", "Strict"], ["accessible", "Accessible"]].forEach(([val, label]) => {
-    const b = document.createElement("button");
-    b.textContent = label; b.setAttribute("aria-pressed", state.variant === val);
-    b.onclick = () => { state.variant = val; render(); };
-    seg.appendChild(b);
-  });
+  iconSeg("seg-theme", [["light", ICON_SUN, "Light theme"], ["dark", ICON_MOON, "Dark theme"]], "theme");
+  textSeg("seg-variant", [["strict", "Strict"], ["accessible", "Accessible"]], "variant");
+  textSeg("seg-skin", [["desktop", "Desktop"], ["mobile", "Mobile"], ["content", "Content"]], "skin");
   document.querySelectorAll(".tab").forEach((t) => {
     t.setAttribute("aria-selected", t.dataset.tab === state.tab);
     t.onclick = () => { state.tab = t.dataset.tab; render(); };
   });
   document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.dataset.tab === state.tab));
-  renderPills(); renderPairs(); renderScores(); renderMock(); renderMeaning(); renderCompare();
+  renderPills(); renderStrip(); renderPairs(); renderScores(); renderMock(); renderMeaning(); renderCompare();
   document.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = () => copy(b.dataset.copy)));
 }
-document.getElementById("theme-btn").onclick = () => { state.theme = state.theme === "light" ? "dark" : "light"; render(); };
+["copy-css", "copy-report", "copy-pairs", "copy-compare"].forEach((id) => document.getElementById(id).insertAdjacentHTML("afterbegin", IC.replace('class="ic"', 'class="ic" style="margin:0 6px 0 0"')));
 document.getElementById("copy-css").onclick = () => copy(cssText(), "CSS variables");
 document.getElementById("copy-report").onclick = () => copy(reportText(), "palette as text");
 document.getElementById("copy-pairs").onclick = () => copy(pairsText(), "contrast results");
 document.getElementById("copy-compare").onclick = () => copy(compareText(), "comparison table");
 
-/* ---------------- export: PNG, JPG, PDF, HTML ---------------- */
-// target is "full" (whole report, every tab) or a section id (just that section).
+/* ---------------- export: PNG, JPG, PDF (multi-page), HTML ---------------- */
+// target is "full" (whole report, every tab) or an element id (one section).
 async function download(blob, name) {
   // Inside a Claude artifact the sandbox blocks direct downloads: use its "downloads" capability.
   const dl = window.claude && claude.use ? await claude.use("downloads") : null;
@@ -407,25 +571,27 @@ async function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   return true;
 }
-const fileBase = (target) => `fibonacci_palette_${DATA.hue}_${state.theme}_${state.variant}${target === "full" ? "" : "_" + target.replace("sec-", "")}`;
+const fileBase = (target) => `fibonacci_color_palette_${DATA.hue}_${state.theme}_${state.variant}${target === "full" ? "" : "_" + target.replace("sec-", "")}`;
+const SCALE = 2;
 
-async function renderImage(type, target) {
+async function renderCanvas(target, pad, single) {
   // Draw the DOM into an SVG <foreignObject>, then onto a canvas. Works offline, no libraries.
   const main = document.getElementById("report");
-  // Measure in "export layout": every tab shown, captions on, controls hidden.
-  main.classList.add("all", "exporting", "measuring");
+  main.classList.add("all", "exporting", "measuring"); // measure in "export layout"
+  const allMocks = !single && (target === "full" || target === "sec-dashboard");
+  if (allMocks) { mockAll = true; renderMock(); }
   let node, w, h;
   if (target === "full") {
     node = main.cloneNode(true); w = main.offsetWidth; h = main.offsetHeight;
   } else {
-    const sec = document.getElementById(target);
-    node = document.createElement("main"); node.style.padding = "28px 20px";
-    node.appendChild(sec.cloneNode(true)); w = main.offsetWidth; h = sec.offsetHeight + 56;
+    const el = document.getElementById(target);
+    node = document.createElement("main"); node.style.padding = `${pad}px 20px`;
+    node.appendChild(el.cloneNode(true)); w = main.offsetWidth; h = el.offsetHeight + pad * 2;
   }
   main.classList.remove("all", "exporting", "measuring");
+  if (allMocks) { mockAll = false; renderMock(); }
   node.classList.add("all", "exporting");
   node.querySelectorAll(".noexport").forEach((n) => n.remove());
-  const scale = 2;
   const css = [...document.querySelectorAll("style")].map((st) => st.textContent).join("\n");
   const body = new XMLSerializer().serializeToString(node);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">
@@ -433,30 +599,79 @@ async function renderImage(type, target) {
     <style>${css}</style>${body}</div></foreignObject></svg>`;
   const img = new Image();
   await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
-  const c = document.createElement("canvas"); c.width = w * scale; c.height = h * scale;
+  const c = document.createElement("canvas"); c.width = w * SCALE; c.height = h * SCALE;
   const ctx = c.getContext("2d"); ctx.fillStyle = "#f6f6f8"; ctx.fillRect(0, 0, c.width, c.height);
-  ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
-  return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("blocked"))), type, 0.92));
+  ctx.scale(SCALE, SCALE); ctx.drawImage(img, 0, 0);
+  return c;
 }
+const canvasBlob = (c, type) => new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("blocked"))), type, 0.92));
+
 async function exportImage(type, ext, target) {
-  try { if (await download(await renderImage(type, target), `${fileBase(target)}.${ext}`)) toast(`Saved ${ext.toUpperCase()}`); }
-  catch (e) { toast(`${ext.toUpperCase()} export is blocked in this browser. Use PDF or HTML.`); }
+  try {
+    const blob = await canvasBlob(await renderCanvas(target, 28), type);
+    if (await download(blob, `${fileBase(target)}.${ext}`)) toast(`Saved ${ext.toUpperCase()}`);
+  } catch (e) { toast(`${ext.toUpperCase()} export is blocked in this browser. Try HTML.`); }
 }
-function exportPdf(target) {
-  const done = () => {
-    document.body.classList.remove("only-mode");
-    document.querySelectorAll(".only").forEach((e) => e.classList.remove("only"));
-    window.removeEventListener("afterprint", done);
-  };
-  if (target !== "full") { document.body.classList.add("only-mode"); document.getElementById(target).classList.add("only"); }
-  window.addEventListener("afterprint", done);
-  toast("In the print window, choose 'Save as PDF'");
-  setTimeout(() => window.print(), 400);
+
+/* Minimal PDF writer: one full-page JPEG per page (A4). No library, works offline. */
+function buildPdf(pages, pw, ph) {
+  const enc = new TextEncoder(), chunks = [], offsets = []; let len = 0;
+  const push = (x) => { const b = typeof x === "string" ? enc.encode(x) : x; chunks.push(b); len += b.length; };
+  const n = pages.length, total = 2 + 3 * n;
+  push("%PDF-1.4\n");
+  offsets[1] = len; push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  offsets[2] = len; push(`2 0 obj\n<< /Type /Pages /Kids [${pages.map((_, i) => `${3 + 3 * i} 0 R`).join(" ")}] /Count ${n} >>\nendobj\n`);
+  pages.forEach((p, i) => {
+    const pg = 3 + 3 * i, ct = pg + 1, im = pg + 2, content = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+    offsets[pg] = len; push(`${pg} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>\nendobj\n`);
+    offsets[ct] = len; push(`${ct} 0 obj\n<< /Length ${content.length} >>\nstream\n${content}\nendstream\nendobj\n`);
+    offsets[im] = len; push(`${im} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpeg.length} >>\nstream\n`);
+    push(p.jpeg); push("\nendstream\nendobj\n");
+  });
+  const xref = len;
+  push(`xref\n0 ${total + 1}\n0000000000 65535 f \n` + offsets.slice(1).map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join(""));
+  push(`trailer\n<< /Size ${total + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(chunks, { type: "application/pdf" });
+}
+async function exportPdf(target) {
+  toast("Building PDF...");
+  try {
+    // Each section becomes a block; blocks are packed onto A4 pages without cutting a section
+    // in half (a section taller than a page is sliced). The result can be many pages.
+    const ids = target === "full" ? ["pagehead", ...[...document.querySelectorAll(".sec")].map((e) => e.id), "footer"] : [target];
+    const blocks = [], keep = state.skin;
+    for (const id of ids) {
+      if (id === "sec-dashboard") { // one block per mock so each lands whole on a page
+        for (const sk of ["desktop", "mobile", "content"]) { state.skin = sk; renderMock(); blocks.push(await renderCanvas(id, 10, true)); }
+        state.skin = keep; renderMock();
+      } else blocks.push(await renderCanvas(id, 10));
+    }
+    const W = blocks[0].width, H = Math.round((W * 842) / 595), pages = [];
+    const fresh = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.fillStyle = "#f6f6f8"; x.fillRect(0, 0, W, H); return c; };
+    let page = fresh(), y = 0;
+    for (const b of blocks) {
+      if (b.height > H) {
+        if (y > 0) { pages.push(page); page = fresh(); y = 0; }
+        for (let off = 0; off < b.height; off += H) {
+          const sh = Math.min(H, b.height - off);
+          page.getContext("2d").drawImage(b, 0, off, W, sh, 0, 0, W, sh);
+          pages.push(page); page = fresh();
+        }
+        continue;
+      }
+      if (y + b.height > H) { pages.push(page); page = fresh(); y = 0; }
+      page.getContext("2d").drawImage(b, 0, y); y += b.height;
+    }
+    if (y > 0) pages.push(page);
+    const out = [];
+    for (const c of pages) out.push({ w: c.width, h: c.height, jpeg: new Uint8Array(await (await canvasBlob(c, "image/jpeg")).arrayBuffer()) });
+    if (await download(buildPdf(out, 595, 842), `${fileBase(target)}.pdf`)) toast(`Saved PDF (${out.length} page${out.length > 1 ? "s" : ""})`);
+  } catch (e) { toast("PDF export is blocked in this browser. Try HTML, then print it."); }
 }
 async function exportHtml(target) {
-  // A self-contained copy of this page with the current theme, variant and tab preselected.
+  // A self-contained copy of this page with the current theme, variant, tab and skin preselected.
   let src = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
-    /const state = \{[^}]*\};/, `const state = { theme: "${state.theme}", variant: "${state.variant}", tab: "${state.tab}" };`);
+    /const state = \{[^}]*\};/, `const state = { theme: "${state.theme}", variant: "${state.variant}", tab: "${state.tab}", skin: "${state.skin}" };`);
   if (target !== "full") {
     src = src.replace("</head>", `<style>.panel{display:block!important}.sec:not(#${target}),.pagehead,.noexport{display:none!important}</style></head>`);
   }
@@ -476,7 +691,6 @@ document.querySelectorAll("[data-export]").forEach((el) => {
   el.classList.add("noexport");
   el.innerHTML = `<button class="icon-btn${full ? " wide" : ""}" aria-haspopup="true" aria-label="${full ? "Export full report" : "Export this section"}" title="${full ? "Export full report" : "Export this section"}">${ICON_DL}${full ? "<span>Export report</span>" : ""}</button>
     <div class="menu" role="menu">${[["png", "PNG image"], ["jpg", "JPG image"], ["pdf", "PDF"], ["html", "HTML page"]]
-      .filter(([k]) => !(k === "pdf" && window.claude)) // printing is blocked in the artifact sandbox
       .map(([k, l]) => `<button role="menuitem" data-k="${k}">${l}</button>`).join("")}</div>`;
   const menu = el.querySelector(".menu");
   el.querySelector(".icon-btn").onclick = (e) => { e.stopPropagation(); const was = menu.classList.contains("open"); closeMenus(); menu.classList.toggle("open", !was); };

@@ -48,12 +48,14 @@ often fails WCAG (for example primary on background at hue 210 is 2.45:1). Say s
    plus at most one short line (say it was opened in their browser). Do not paste hex tables,
    contrast tables or role explanations unless the user asks. Never alter the strict palette
    silently; the page labels strict vs accessible.
-4. **About the page.** One self-contained interactive file with tabs (Palette, Contrast,
-   Dashboard, Light vs dark), Strict as the default variant and a sun/moon icon for the theme.
-   It has copyable color pills (hex, RGB, HSL, HSB), "Copy CSS variables", the "what each color
-   means" notes, contrast with AA/AAA, black-and-white text scores, a mock usage dashboard and a
-   comparison of all four palettes. Every section has an export icon (PNG, JPG, PDF, HTML) and the
-   header exports the full report, whatever tab is open.
+4. **About the page.** One self-contained interactive file titled "Fibonacci Color Palette", with
+   three tabs: **Palette** (copyable pills, "Copy CSS variables", what each color means),
+   **Contrast** (AA/AAA table, light vs dark and strict vs accessible comparison, black-and-white
+   text scores) and **Mock apps** (clickable desktop dashboard, mobile app and article page).
+   A short sticky strip under the tabs keeps the palette visible on the other tabs. Strict is the
+   default variant; the theme is a sun/moon toggle. Every section has an export icon and the
+   header exports the full report (whatever tab is open) as PNG, JPG, HTML or a multi-page PDF.
+   PDFs are built inside the page, so they also work where printing is blocked.
 5. **Explain** the roles only if asked (see the table above and `references/fibonacci_rule.md`).
 6. **Figma (optional).** If a Figma connector is available and the user wants variables, use the
    `*_figma.json` file as the source of values; otherwise leave the JSON for manual import.

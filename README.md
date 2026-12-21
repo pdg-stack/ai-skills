@@ -66,16 +66,16 @@ Skills with no Python code, such as `guided-3d-explainer`, have no CI, tests or 
 ## Development
 
 Python tooling uses [`uv`](https://docs.astral.sh/uv/). Skill scripts themselves are stdlib-only.
+There is deliberately no CI: a few quick tests and a linter are enough for a skill this small.
 
 ```sh
-uv sync                                  # create .venv and install dev tools
-uv run pytest -q                         # tests
-uv run ruff check . && uv run black --check . && uv run mypy fibonacci-color-palette/scripts
+uv sync                                  # create .venv and install pytest + ruff
+uv run pytest -q                         # tests (tests/)
+uv run ruff check . && uv run ruff format --check .
 ```
 
-Branches: `feat/<slug>` -> PR into `staging` (try skills locally here) -> PR `staging` -> `main`
-(human approval). CI runs lint, type-check and tests on every PR. More: [plan](docs/plan.md),
-[architecture](docs/architecture.md), [ADRs](docs/adr), [code tree](docs/code-tree.md).
+More: [plan](docs/plan.md), [architecture](docs/architecture.md), [ADRs](docs/adr),
+[code tree](docs/code-tree.md).
 
 ## License
 
