@@ -39,20 +39,21 @@ often fails WCAG (for example primary on background at hue 210 is 2.45:1). Say s
    ```
 
    Files go to a temp folder by default (never create folders in the user's project unless they
-   ask; then pass `--out-dir`). The last line printed is a `file://` link to the preview. This
+   ask; then pass `--out-dir`). The script opens the preview in the user's default browser and prints its `file://` link as the last line (use `--no-open` to skip opening). This
    writes strict and accessible variants in every format plus `fibonacci_palette_preview.html`. For a quick look, `python scripts/palette.py --hue 210` prints
    the palette as JSON and `python scripts/contrast.py --hue 210` prints both contrast tables.
 3. **Reply with the link, not the data.** The preview page already shows every color, contrast
    score and variant, so your reply is a clickable markdown link to it, e.g.
    `[Open the palette](file:///C:/Users/me/AppData/Local/Temp/fibonacci_palette_46/fibonacci_palette_preview.html)`,
-   plus at most one short line (for example, which variant to use). Do not paste hex tables,
+   plus at most one short line (say it was opened in their browser). Do not paste hex tables,
    contrast tables or role explanations unless the user asks. Never alter the strict palette
    silently; the page labels strict vs accessible.
-4. **About the page.** It is one interactive file, with
-   with Light/Dark and Strict/Accessible toggles, copyable color pills (hex, RGB, HSL, HSB), the
-   contrast table with AA/AAA, black-and-white text scores per color, a mock usage dashboard, a
-   "what each color means / does not mean" section, and a comparison of all four palettes. Buttons
-   export the page as PNG, JPG, PDF (print to PDF) or standalone HTML for sharing.
+4. **About the page.** One self-contained interactive file with tabs (Palette, Contrast,
+   Dashboard, Light vs dark), Strict as the default variant and a sun/moon icon for the theme.
+   It has copyable color pills (hex, RGB, HSL, HSB), "Copy CSS variables", the "what each color
+   means" notes, contrast with AA/AAA, black-and-white text scores, a mock usage dashboard and a
+   comparison of all four palettes. Every section has an export icon (PNG, JPG, PDF, HTML) and the
+   header exports the full report, whatever tab is open.
 5. **Explain** the roles only if asked (see the table above and `references/fibonacci_rule.md`).
 6. **Figma (optional).** If a Figma connector is available and the user wants variables, use the
    `*_figma.json` file as the source of values; otherwise leave the JSON for manual import.

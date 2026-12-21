@@ -66,12 +66,13 @@ def test_preview_embeds_all_four_palettes(tmp_path: Path) -> None:
     assert "{{data}}" not in page and "const DATA = {" in page
 
 
-def test_cli_prints_clickable_link_in_temp_dir(capsys: pytest.CaptureFixture[str]) -> None:
-    import tempfile
-
+def test_cli_prints_clickable_link_in_temp_dir(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     from export import main
 
-    assert main(["--hue", "77"]) == 0
+    monkeypatch.setattr("tempfile.tempdir", str(tmp_path))  # keep the real temp folder clean
+    assert main(["--hue", "77", "--no-open"]) == 0
     link = capsys.readouterr().out.strip().splitlines()[-1]
     assert link.startswith("file:///") and link.endswith("fibonacci_palette_preview.html")
-    assert Path(tempfile.gettempdir()).resolve().as_uri().lower() in link.lower()
+    assert (tmp_path / "fibonacci_palette_77" / "fibonacci_palette_preview.html").exists()
