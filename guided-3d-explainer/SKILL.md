@@ -1,13 +1,13 @@
 ---
 name: guided-3d-explainer
-description: Explain a technical concept in system design, networking and internet protocols, algorithms and data structures, or electronics. Gives a short plain-language What/Why/When explanation and links first to the matching guided 3D lesson on the author's reference sites (the lesson already is the visualization, so nothing is rebuilt). Only if the user is not satisfied does it offer to build its own interactive step-through visual (slower) or point to the closest related lesson. Use for "how does X work", "explain X", "what is X", "visualize X", "difference between X and Y", "X vs Y" on topics like load balancing, caching, sharding, consensus, DNS, TCP, TLS, BGP, Big-O, binary search, graphs, dynamic programming, Ohm's law, resistors, LEDs, capacitors, transistors, op-amps, 555 timers, logic gates.
+description: Explain a technical concept in system design, networking and internet protocols, algorithms and data structures, or electronics. Gives a short plain-language What/Why/When explanation with the matching guided 3D lesson on the author's reference sites linked inline, right next to each concept as it is explained (the lessons already are the visualization, so nothing is rebuilt). Only if the user is not satisfied does it offer to build its own interactive step-through visual (slower) or point to a closer lesson. Use for "how does X work", "explain X", "what is X", "visualize X", "difference between X and Y", "X vs Y" on topics like load balancing, caching, sharding, consensus, DNS, TCP, TLS, BGP, email, Big-O, binary search, graphs, dynamic programming, Ohm's law, resistors, LEDs, capacitors, transistors, op-amps, 555 timers, logic gates.
 license: MIT
 ---
 
 # Guided 3D Explainer
 
-Answers a concept question with a short plain-language explanation and a link to the matching guided
-3D lesson on the user's reference sites. Those lessons already are the step-through visualization, so
+Answers a concept question with a short plain-language explanation that has the matching guided 3D
+lessons on the user's reference sites linked inline, next to each concept as it is explained. Those lessons already are the step-through visualization, so
 **do not rebuild one on the first answer.** Build your own visual only after the user says the link was
 not enough.
 
@@ -31,19 +31,30 @@ not enough.
      exact topic. Go to step 3.
    - Browse the site (see "Reading a lesson") only when the user asks you to match the lesson's steps.
 
-3. **Explain.** Order: **What**, **Why**, **When**.
+3. **Explain, with the lesson links woven into the explanation.** The explanation and the 3D lesson are one
+   answer, not two parts. Order: **What**, **Why**, **When**.
+   - **Link inline, at the moment you name the concept.** The first time a concept that has a lesson comes up,
+     make it a link right there, in whichever section or step mentions it. Example: "her server asks
+     [DNS](https://protocol-explorer-alpha.vercel.app/) (open it and pick **DNS**) for the mail server's
+     address". Do not hold the links back for a list at the end.
+   - **One link per concept, on first mention.** If three protocols appear in a numbered flow, each one carries
+     its own link at its own step. Repeat a link only if the user would otherwise have to scroll far back.
+   - **Say what to do on the page, in a few words,** right beside the link, using only what the reference file
+     says is interactive (for example "step through the diagram", "press Play"). When the site has no
+     per-topic URL (Protocol Explorer), link the site root and name the item to select in the same sentence.
+   - **Best-effort matches are labelled.** If the lesson is only the closest one, say "closest lesson" in the
+     sentence where you link it.
+   - Say when the original site is the better hands-on experience (Electronics 101 almost always is, because
+     the user can rewire the circuit).
    - Bullets, full sentences, no jargon-packed fragments.
    - Assume no prior knowledge unless the user shows otherwise. Define any term the first time it appears.
    - Concise and precise. Add depth only when the user asks to elaborate.
    - "X vs Y (vs Z)" goes in one side-by-side table with the same rows for every column
-     (for example: what it is, strength, weakness, when to pick it).
+     (for example: what it is, strength, weakness, when to pick it). Put each option's lesson link in the
+     table cell that names it.
 
-4. **Give the link first, and do not build a visual.** Put it right after the explanation as
-   `Lesson: <title> - <url>`, with one line on what the user can do there, using only what the reference
-   file says is interactive (for example "step through the diagram stage by stage"). If the question covers
-   several topics (for example load balancing and caching), give one link per topic. Say when the original
-   site is the better hands-on experience (Electronics 101 almost always is, because the user can rewire
-   the circuit).
+4. **Do not build a visual, and do not add a separate "Lessons" section.** The links are already in the
+   explanation. If a concept has no lesson at all, say so in the sentence where it appears.
 
 5. **Then ask one question, and stop.** Close with:
    > Does the lesson cover what you needed? If not, I can **build my own step-through visual** (this takes
@@ -88,8 +99,10 @@ Then paraphrase and rebuild in your own words and visuals.
   you; use the page only to learn the lesson's topic and step order.
 - **If a lesson cannot be read** (blocked, blank, offline), say so in one line, fall back to your own knowledge, and
   still link the closest lesson.
+- **Links live inside the explanation,** beside the concept they teach, never only in a block at the end.
 - **Link before building.** Never build a visual on the first answer when a matching or closest lesson exists.
 - **Never invent a URL.** Use only routes listed in the reference file, or the site's base URL.
 - **Do not claim a feature the site lacks.** Protocol Explorer has no per-protocol URLs, so link the site root and
-  name the protocol to select.
+  name the protocol to select, in the same sentence as the link.
 - To add a new reference site, follow [references/adding-a-site.md](references/adding-a-site.md).
+- Maintainers only: `scripts/validate.py` checks frontmatter, links, hosts, lesson counts and secrets. It is not part of answering a question. Offline it has no side effects; with `--online` it makes one GET to the Electronics 101 sitemap.

@@ -27,10 +27,10 @@
 
 ## Keyword hints for matching a question to a slug
 
-- "shortest path", "Dijkstra" -> shortest-paths. "BFS" -> breadth-first-search. "DFS" -> depth-first-search.
+- "shortest path" -> shortest-paths. "BFS" -> breadth-first-search. "DFS" -> depth-first-search.
 - "DSU", "disjoint set" -> union-find. "MST", "Kruskal" -> minimum-spanning-trees. "Prim" -> prims-algorithm.
 - "hash map", "dictionary" -> hash-tables. "bloom" -> bloom-filters. "LRU" -> lru-cache.
 - "heap", "priority queue" -> binary-heaps, priority-queues. "autocomplete", "prefix tree" -> tries.
 - "DP", "memo" -> memoization. "knapsack" -> knapsack. "LCS", "edit distance" -> edit-distance, sequences.
 - "time complexity", "O(n)" -> big-o. "two sum" style questions -> two-pointers or hash-tables.
-- No Dijkstra-specific slug exists; use shortest-paths and say so.
+- "Dijkstra" has no lesson of its own in the menu; link shortest-paths as the closest match (not confirmed that it covers Dijkstra specifically).
