@@ -3,10 +3,24 @@
   "notGrouped": "bottom",
   "groupings": [
     {
+      "title": "Design",
+      "description": "Skills that generate and validate design assets.",
+      "skills": [
+        "fibonacci-color-palette"
+      ]
+    },
+    {
       "title": "Career",
       "description": "Skills for building and reviewing job-application documents.",
       "skills": [
         "mbb-resume-builder"
+      ]
+    },
+    {
+      "title": "Learning",
+      "description": "Skills that explain technical concepts with interactive visuals.",
+      "skills": [
+        "guided-3d-explainer"
       ]
     }
   ]

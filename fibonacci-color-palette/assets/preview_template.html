@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fibonacci palette (hue {{hue}})</title>
+<style>
+  :root { --ink: #1c1c1e; --muted: #6b6b70; --line: #e3e3e6; --chrome: #f6f6f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--chrome); }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 24px; margin: 0; }
+  h2 { font-size: 18px; margin: 40px 0 4px; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .note { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 20px 0 8px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: transparent; padding: 7px 14px; font: inherit; cursor: pointer; color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; }
+  .btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
+  .btn:hover { border-color: var(--ink); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+
+  /* Pills */
+  .pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+  .pill-wrap { text-align: center; }
+  .pill { width: 100%; height: 96px; border-radius: 999px; border: 1px solid rgba(0,0,0,.12); cursor: pointer; }
+  .pill:focus-visible, .btn:focus-visible, .seg button:focus-visible { outline: 3px solid #4a90e2; outline-offset: 2px; }
+  .pname { font-weight: 700; margin-top: 10px; text-transform: capitalize; }
+  .phex { font: 600 15px ui-monospace, Consolas, monospace; }
+  .chips { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+  .chip { font: 12px ui-monospace, Consolas, monospace; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 9px; cursor: pointer; color: var(--ink); }
+  .chip:hover { border-color: var(--ink); }
+  .prole { font-size: 13px; color: var(--muted); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .ok { color: #137333; font-weight: 700; } .bad { color: #b3261e; font-weight: 700; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: #eee; margin-left: 4px; }
+  .tag.good { background: #d9f2e0; color: #137333; } .tag.warn { background: #fde4e1; color: #b3261e; }
+  .aa { display: inline-flex; gap: 8px; align-items: center; }
+  .sample { display: inline-block; min-width: 54px; text-align: center; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
+  .changes { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+
+  /* Meaning */
+  .meaning { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .meaning h3 { margin: 0 0 6px; font-size: 15px; text-transform: capitalize; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); display: inline-block; }
+  .meaning ul { margin: 4px 0 10px; padding-left: 18px; font-size: 13px; }
+  .meaning .is::marker { color: #137333; } .meaning .not::marker { color: #b3261e; }
+  .meaning h4 { font-size: 11px; margin: 6px 0 0; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+  /* Mock dashboard (all colors come from the palette variables) */
+  .frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--page); color: var(--text); display: grid; grid-template-columns: 190px 1fr; min-height: 470px; }
+  .side { background: var(--card); padding: 16px 12px; border-right: 1px solid var(--edge); }
+  .logo { font-weight: 800; display: flex; gap: 8px; align-items: center; margin-bottom: 18px; }
+  .logo i { width: 22px; height: 22px; border-radius: 7px; background: var(--primary); display: inline-block; }
+  .nav { padding: 8px 10px; border-radius: 8px; margin-bottom: 4px; font-size: 14px; }
+  .nav.on { background: var(--primary); color: var(--onprimary); font-weight: 600; }
+  .content { padding: 18px; min-width: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .top h3 { margin: 0; font-size: 18px; }
+  .mbtn { border: 0; border-radius: 8px; padding: 8px 14px; font: 600 14px inherit; background: var(--primary); color: var(--onprimary); }
+  .mbtn.ghost { background: transparent; color: var(--text); border: 1px solid var(--edge); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .kpi { background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 12px; }
+  .kpi small { opacity: .75; } .kpi b { display: block; font-size: 24px; }
+  .badge { display: inline-block; border-radius: 99px; padding: 1px 9px; font-size: 12px; font-weight: 700; background: var(--accent); color: var(--onaccent); }
+  .chart { background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 12px; }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 8px; }
+  .bars span { flex: 1; background: var(--primary); border-radius: 6px 6px 0 0; }
+  .bars span.hi { background: var(--accent); }
+  .legend { font-size: 12px; margin-top: 8px; display: flex; gap: 14px; opacity: .85; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+  .mock table { margin-top: 12px; } .mock th, .mock td { border-color: var(--edge); }
+  .mock th { color: var(--text); opacity: .7; }
+  .link { color: var(--primary); text-decoration: underline; }
+
+  /* Print / PDF */
+  @page { margin: 10mm; }
+  @media print {
+    .noexport { display: none !important; }
+    body { background: #fff; }
+    main { padding: 0; max-width: none; }
+    .card, .frame, .meaning > div { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* Copy toast */
+  #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: .2s; pointer-events: none; }
+  #toast.show { opacity: 1; transform: translateX(-50%); }
+  @media (max-width: 640px) { .frame { grid-template-columns: 1fr; } .side { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fibonacci palette</h1>
+  <p class="sub" id="source"></p>
+
+  <div class="bar noexport" role="group" aria-label="Palette options">
+    <span><span class="lbl">Theme</span><span class="seg" id="seg-theme"></span></span>
+    <span><span class="lbl">Variant</span><span class="seg" id="seg-variant"></span></span>
+    <button class="btn" id="copy-css">Copy CSS variables</button>
+    <button class="btn" id="copy-report">Copy full report</button>
+  </div>
+  <div class="bar noexport" role="group" aria-label="Export">
+    <span class="lbl">Export / share</span>
+    <button class="btn" id="exp-png">PNG</button>
+    <button class="btn" id="exp-jpg">JPG</button>
+    <button class="btn" id="exp-pdf">PDF</button>
+    <button class="btn" id="exp-html">HTML</button>
+  </div>
+  <p class="note" id="variant-note"></p>
+
+  <section class="card" aria-label="Palette">
+    <div class="pills" id="pills"></div>
+  </section>
+
+  <h2>Contrast</h2>
+  <p class="note">WCAG 2.x. Normal text needs 4.5:1 (AA) or 7:1 (AAA). Large text and UI parts need 3:1.</p>
+  <section class="card"><table id="pairs"></table><ul class="changes" id="changes"></ul></section>
+
+  <h2>Black and white text on each color</h2>
+  <p class="note">What plain black or white text scores on every palette color. Higher is easier to read.</p>
+  <section class="card"><table id="scores"></table></section>
+
+  <h2>Example: usage dashboard</h2>
+  <p class="note">A simple wireframe with the selected palette applied. Numbers are sample data. The panel backgrounds are tints derived from the palette, not extra colors.</p>
+  <div class="frame mock" id="frame" aria-label="Example dashboard"></div>
+
+  <h2>What each color means</h2>
+  <p class="note">Use these as guard rails when applying the palette.</p>
+  <div class="meaning" id="meaning"></div>
+
+  <h2>Light vs dark, strict vs accessible</h2>
+  <p class="note">Every contrast pair in all four palettes. Click the table to copy it as text.</p>
+  <section class="card"><table id="compare" style="cursor:copy" title="Click to copy"></table></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {{data}};
+const ROLES = ["primary", "text", "background", "accent"];
+const state = { theme: "light", variant: "accessible" };
+
+const PAIR_LABEL = {
+  text_on_background: "Body text on the page",
+  text_on_primary: "Label on a primary button",
+  background_on_primary: "Label on a primary button",
+  accent_on_background: "Accent on the page (UI, large text)",
+  primary_on_background: "Primary on the page (UI, large text)",
+};
+const pairKey = (p) => (p === "background_on_primary" ? "text_on_primary" : p);
+const ROLE_DESC = {
+  primary: "Brand color. The main button, links, the selected nav item, the main data series.",
+  text: "Same hue as the brand, deep (light theme) or near-white (dark theme). Headings and body copy.",
+  background: "A faint tint of the brand hue. The page and panel surfaces.",
+  accent: "The primary rotated 144 degrees. Highlights, badges and a second data series.",
+};
+const MEANING = {
+  primary: {
+    is: ["Your brand and the main action on a screen", "Selected states, links, the main chart series", "Large shapes and UI parts (3:1 is enough)"],
+    not: ["Body text or small text on the page", "Success, warning or error status", "A second call to action next to the first one"],
+  },
+  text: {
+    is: ["Headings and body copy", "The label on the primary button (light theme)", "Icons and borders that carry meaning"],
+    not: ["A large fill or decoration", "Placeholder or disabled text (soften it with opacity instead)", "Pure black or white: it keeps the brand hue"],
+  },
+  background: {
+    is: ["The page and the base of cards", "The label on the primary button (dark theme)", "Quiet surfaces that let content stand out"],
+    not: ["A divider by itself (add borders or a slightly darker tint)", "Pure white or black: it keeps a hint of the brand hue", "Text color on light surfaces"],
+  },
+  accent: {
+    is: ["Badges, highlights and a second chart series", "Secondary emphasis that contrasts with the primary", "Large UI parts (3:1)"],
+    not: ["The primary action: it would compete with it", "Status meaning: success, warning and error colors are not part of this palette yet", "Small text on the page"],
+  },
+};
+
+const cur = () => DATA.themes[state.theme][state.variant];
+const hex = (r) => cur().colors[r].hex;
+const fmt = (c, k) => ({ hex: c.hex, rgb: `rgb(${c.rgb.join(", ")})`, hsl: `hsl(${c.hsl[0]}, ${c.hsl[1]}%, ${c.hsl[2]}%)`, hsb: `hsb(${c.hsb.join(", ")})` }[k]);
+const tag = (ok, yes, no) => `<span class="tag ${ok ? "good" : "warn"}">${ok ? yes : no}</span>`;
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove("show"), 1600);
+}
+async function copy(text, label) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+    document.execCommand("copy"); t.remove();
+  }
+  toast("Copied " + (label || text));
+}
+
+function segment(id, items, key) {
+  const el = document.getElementById(id); el.innerHTML = "";
+  items.forEach(([val, label]) => {
+    const b = document.createElement("button");
+    b.textContent = label; b.setAttribute("aria-pressed", state[key] === val);
+    b.onclick = () => { state[key] = val; render(); };
+    el.appendChild(b);
+  });
+}
+
+function reportText() {
+  const v = cur();
+  const lines = [`Fibonacci palette, hue ${DATA.hue}, ${state.theme} theme, ${state.variant} variant`, ""];
+  ROLES.forEach((r) => { const c = v.colors[r]; lines.push(`${r}: ${c.hex}  ${fmt(c, "rgb")}  ${fmt(c, "hsl")}  ${fmt(c, "hsb")}`); });
+  lines.push("", "Contrast");
+  v.pairs.forEach((p) => lines.push(`${PAIR_LABEL[p.pair]}: ${p.ratio}:1 (needs ${p.required}:1) ${p.passed ? "pass" : "FAIL"}`));
+  lines.push("", "Black and white text");
+  v.scores.forEach((s) => lines.push(`on ${s.role} ${s.hex}: white ${s.white}:1, black ${s.black}:1, best ${s.best}`));
+  return lines.join("\n");
+}
+function cssText() {
+  return `:root {\n${ROLES.map((r) => `  --color-${r}: ${hex(r)};`).join("\n")}\n}`;
+}
+
+function renderPills() {
+  const v = cur();
+  document.getElementById("pills").innerHTML = ROLES.map((r) => {
+    const c = v.colors[r];
+    return `<div class="pill-wrap">
+      <button class="pill" style="background:${c.hex}" data-copy="${c.hex}" aria-label="Copy ${r} ${c.hex}"></button>
+      <div class="pname">${r}</div><div class="phex">${c.hex}</div>
+      <div class="chips">${["rgb", "hsl", "hsb"].map((k) => `<button class="chip" data-copy="${fmt(c, k)}">${fmt(c, k)}</button>`).join("")}</div>
+      <div class="prole">${ROLE_DESC[r]}</div></div>`;
+  }).join("");
+  document.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = () => copy(b.dataset.copy)));
+}
+
+function renderPairs() {
+  const v = cur();
+  document.getElementById("pairs").innerHTML =
+    `<tr><th>Pair</th><th>Preview</th><th>Ratio</th><th>Needs</th><th>Result</th></tr>` +
+    v.pairs.map((p) => `<tr><td>${PAIR_LABEL[p.pair]}</td>
+      <td><span class="sample" style="background:${hex(p.background)};color:${hex(p.foreground)}">Aa 123</span></td>
+      <td><button class="chip" data-copy="${p.ratio}:1">${p.ratio}:1</button></td><td>${p.required}:1</td>
+      <td class="${p.passed ? "ok" : "bad"}">${p.passed ? "Pass" : "Fail"} ${tag(p.aaa, "AAA", "not AAA")}</td></tr>`).join("");
+  document.getElementById("changes").innerHTML = v.changes.map((c) => `<li>${c}</li>`).join("");
+  document.querySelectorAll("#pairs [data-copy]").forEach((b) => (b.onclick = () => copy(b.dataset.copy)));
+}
+
+function renderScores() {
+  const v = cur();
+  document.getElementById("scores").innerHTML =
+    `<tr><th>Color</th><th>White text</th><th>Black text</th><th>Better choice</th></tr>` +
+    v.scores.map((s) => {
+      const cell = (name, ratio) => `<span class="sample" style="background:${s.hex};color:${name === "white" ? "#fff" : "#000"};border:1px solid rgba(0,0,0,.12)">Aa</span>
+        ${ratio}:1 ${tag(ratio >= 4.5, "AA", ratio >= 3 ? "large only" : "fail")}`;
+      return `<tr><td><span class="dot" style="background:${s.hex}"></span> <b style="text-transform:capitalize">${s.role}</b> <span class="phex" style="font-size:12px">${s.hex}</span></td>
+        <td>${cell("white", s.white)}</td><td>${cell("black", s.black)}</td><td><b>${s.best}</b></td></tr>`;
+    }).join("");
+}
+
+function renderMock() {
+  const dark = state.theme === "dark";
+  const f = document.getElementById("frame");
+  const set = (k, val) => f.style.setProperty(k, val);
+  set("--text", hex("text")); set("--primary", hex("primary")); set("--accent", hex("accent"));
+  set("--onprimary", dark ? hex("background") : hex("text"));
+  set("--onaccent", dark ? hex("background") : hex("text"));
+  set("--card", dark ? `color-mix(in srgb, ${hex("background")}, ${hex("text")} 7%)` : hex("background"));
+  set("--page", dark ? hex("background") : `color-mix(in srgb, ${hex("background")}, ${hex("text")} 6%)`);
+  set("--edge", `color-mix(in srgb, ${hex("background")}, ${hex("text")} 20%)`);
+  const bars = [38, 52, 44, 61, 58, 72, 66, 80, 74, 92, 70, 85];
+  f.innerHTML = `
+    <aside class="side"><div class="logo"><i></i> Acme</div>
+      <div class="nav on">Usage</div><div class="nav">Projects</div><div class="nav">Billing</div><div class="nav">Settings</div></aside>
+    <div class="content">
+      <div class="top"><h3>Usage overview</h3><div><button class="mbtn ghost">Last 30 days</button> <button class="mbtn">Export</button></div></div>
+      <div class="kpis">
+        <div class="kpi"><small>API calls</small><b>1.28M</b><span class="badge">+12%</span></div>
+        <div class="kpi"><small>Active users</small><b>8,431</b><span class="badge">+4%</span></div>
+        <div class="kpi"><small>Storage</small><b>62 GB</b><small>of 100 GB</small></div>
+      </div>
+      <div class="chart"><b>Requests per week</b>
+        <div class="bars">${bars.map((h, i) => `<span class="${i === 9 ? "hi" : ""}" style="height:${h}%"></span>`).join("")}</div>
+        <div class="legend"><span><i style="background:var(--primary)"></i>Requests</span><span><i style="background:var(--accent)"></i>Peak week</span></div></div>
+      <table><tr><th>Project</th><th>Calls</th><th>Status</th></tr>
+        <tr><td><span class="link">billing-api</span></td><td>412k</td><td><span class="badge">Healthy</span></td></tr>
+        <tr><td><span class="link">search-service</span></td><td>356k</td><td><span class="badge">Healthy</span></td></tr></table>
+    </div>`;
+}
+
+function renderMeaning() {
+  const v = cur();
+  document.getElementById("meaning").innerHTML = ROLES.map((r) => `<div class="card">
+    <h3><span class="dot" style="background:${v.colors[r].hex}"></span>${r} <span class="phex" style="font-size:12px">${v.colors[r].hex}</span></h3>
+    <h4>Represents</h4><ul>${MEANING[r].is.map((t) => `<li class="is">${t}</li>`).join("")}</ul>
+    <h4>Does not represent</h4><ul>${MEANING[r].not.map((t) => `<li class="not">${t}</li>`).join("")}</ul></div>`).join("");
+}
+
+function compareRows() {
+  const cols = [["light", "strict"], ["light", "accessible"], ["dark", "strict"], ["dark", "accessible"]];
+  const keys = ["text_on_background", "text_on_primary", "accent_on_background", "primary_on_background"];
+  return keys.map((k) => ({
+    k,
+    cells: cols.map(([t, v]) => DATA.themes[t][v].pairs.find((p) => pairKey(p.pair) === k)),
+  }));
+}
+function renderCompare() {
+  document.getElementById("compare").innerHTML =
+    `<tr><th>Pair</th><th>Light strict</th><th>Light accessible</th><th>Dark strict</th><th>Dark accessible</th></tr>` +
+    compareRows().map((r) => `<tr><td>${PAIR_LABEL[r.k]}</td>${r.cells.map((p) =>
+      `<td class="${p.passed ? "ok" : "bad"}">${p.ratio}:1 ${p.passed ? "&#10003;" : "&#10007;"}</td>`).join("")}</tr>`).join("");
+}
+function compareText() {
+  return ["Pair | Light strict | Light accessible | Dark strict | Dark accessible"].concat(
+    compareRows().map((r) => `${PAIR_LABEL[r.k]} | ${r.cells.map((p) => `${p.ratio}:1 ${p.passed ? "pass" : "FAIL"}`).join(" | ")}`)).join("\n");
+}
+
+function render() {
+  document.getElementById("source").textContent =
+    `From ${DATA.source} (hue ${DATA.hue} degrees) · ${state.theme} theme · ${state.variant} variant`;
+  segment("seg-theme", [["light", "Light"], ["dark", "Dark"]], "theme");
+  segment("seg-variant", [["strict", "Strict"], ["accessible", "Accessible"]], "variant");
+  document.getElementById("variant-note").textContent = state.variant === "strict"
+    ? "Strict: the Fibonacci rule exactly as published. It ignores contrast, so some pairs may fail."
+    : "Accessible: only brightness is adjusted, as little as needed to pass WCAG AA. Hue and saturation are kept.";
+  renderPills(); renderPairs(); renderScores(); renderMock(); renderMeaning(); renderCompare();
+}
+/* ---- Export: PNG, JPG, PDF (print dialog), standalone HTML ---- */
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const fileBase = () => `fibonacci_palette_${DATA.hue}_${state.theme}_${state.variant}`;
+
+async function renderImage(type) {
+  // Draw the page into an SVG <foreignObject>, then onto a canvas. Works offline, no libraries.
+  const main = document.querySelector("main");
+  const node = main.cloneNode(true);
+  node.querySelectorAll(".noexport").forEach((n) => n.remove());
+  const w = main.offsetWidth, h = main.offsetHeight, scale = 2;
+  const css = [...document.querySelectorAll("style")].map((st) => st.textContent).join("\n");
+  const body = new XMLSerializer().serializeToString(node);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="background:#f6f6f8;color:#1c1c1e;font:15px/1.5 system-ui,'Segoe UI',sans-serif">
+    <style>${css}</style>${body}</div></foreignObject></svg>`;
+  const img = new Image();
+  await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+  const c = document.createElement("canvas"); c.width = w * scale; c.height = h * scale;
+  const ctx = c.getContext("2d"); ctx.fillStyle = "#f6f6f8"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
+  return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("blocked"))), type, 0.92));
+}
+async function exportImage(type, ext) {
+  try { download(await renderImage(type), `${fileBase()}.${ext}`); toast(`Saved ${ext.toUpperCase()}`); }
+  catch (e) { toast(`${ext.toUpperCase()} export is blocked in this browser. Use PDF or HTML.`); }
+}
+function exportHtml() {
+  // Save this page with the current theme/variant preselected; it stays fully self-contained.
+  const src = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
+    /const state = \{[^}]*\};/, `const state = { theme: "${state.theme}", variant: "${state.variant}" };`);
+  download(new Blob([src], { type: "text/html" }), `${fileBase()}.html`);
+  toast("Saved HTML");
+}
+document.getElementById("exp-png").onclick = () => exportImage("image/png", "png");
+document.getElementById("exp-jpg").onclick = () => exportImage("image/jpeg", "jpg");
+document.getElementById("exp-pdf").onclick = () => { toast("Choose 'Save as PDF' as the printer"); setTimeout(() => window.print(), 400); };
+document.getElementById("exp-html").onclick = exportHtml;
+document.getElementById("copy-css").onclick = () => copy(cssText(), "CSS variables");
+document.getElementById("copy-report").onclick = () => copy(reportText(), "report");
+document.getElementById("compare").onclick = () => copy(compareText(), "comparison table");
+render();
+</script>
+</body>
+</html>
