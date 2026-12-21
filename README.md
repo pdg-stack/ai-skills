@@ -29,8 +29,8 @@ npx skills add pdg-stack/ai-skills/guided-3d-explainer
 `fibonacci-color-palette` writes an interactive page: copyable pills, contrast scores, a mock
 dashboard and light/dark variants.
 
-![Light, accessible](docs/screenshots/preview_light_accessible.png)
-![Dark, strict](docs/screenshots/preview_dark_strict.png)
+![Light, strict, palette tab](docs/screenshots/preview_light_strict.png)
+![Dark, dashboard tab](docs/screenshots/preview_dark_dashboard.png)
 
 ## Repo layout
 

@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import tempfile
+import webbrowser
 from dataclasses import asdict
 from pathlib import Path
 
@@ -185,6 +186,9 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--mood")
     parser.add_argument("--seed", type=int)
     parser.add_argument(
+        "--no-open", action="store_true", help="do not open the preview in the default browser"
+    )
+    parser.add_argument(
         "--out-dir",
         type=Path,
         default=None,
@@ -201,7 +205,10 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = args.out_dir or Path(tempfile.gettempdir()) / f"fibonacci_palette_{hue:.0f}"
     write_all(hue, out_dir, source)
     # A file:// link the user can click to open the interactive preview in a browser.
-    print((out_dir / "fibonacci_palette_preview.html").resolve().as_uri())
+    url = (out_dir / "fibonacci_palette_preview.html").resolve().as_uri()
+    print(url)
+    if not args.no_open:
+        webbrowser.open(url)  # open it straight away so the user does not have to click
     return 0
 
 
