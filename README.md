@@ -12,6 +12,7 @@ Or install a single skill:
 
 ```sh
 npx skills add pdg-stack/ai-skills/mbb-resume-builder
+npx skills add pdg-stack/ai-skills/fibonacci-color-palette
 npx skills add pdg-stack/ai-skills/guided-3d-explainer
 ```
 
@@ -20,6 +21,7 @@ npx skills add pdg-stack/ai-skills/guided-3d-explainer
 | Skill | Description |
 |---|---|
 | [`mbb-resume-builder`](./mbb-resume-builder) | Build or rewrite a resume/CV in the exact style top strategy consulting firms (McKinsey, BCG, Bain) expect, delivered as a one-page `.docx`/`.pdf` plus a reviewer-notes document. |
+| [`fibonacci-color-palette`](./fibonacci-color-palette) | Generate a four-color UI palette (primary, text, background, accent) from the Fibonacci HSB rule, check WCAG contrast, offer an accessible variant, and export CSS, Tailwind, design tokens, Figma variables and an HTML preview. |
 | [`guided-3d-explainer`](./guided-3d-explainer) | Explain system design, internet protocols, algorithms and electronics concepts with a plain-language What/Why/When answer, an original step-through interactive visual, and a link to the matching lesson on the author's guided reference sites. |
 
 ## Repo layout
@@ -52,6 +54,20 @@ ai-skills/
 `feat/<name>` or `fix/<name>` -> `dev` (work and checks) -> `staging` (local testing by the owner) -> `main` (public; only the owner merges).
 
 Before a change is merged to `staging`: run the skill's checks (for `guided-3d-explainer`, `uv run python guided-3d-explainer/scripts/validate.py --online`), scan for secrets, review the diff, and update the docs. See [docs/guided-3d-explainer-testing.md](docs/guided-3d-explainer-testing.md).
+
+## Development
+
+Python tooling uses [`uv`](https://docs.astral.sh/uv/). Skill scripts themselves are stdlib-only.
+
+```sh
+uv sync                                  # create .venv and install dev tools
+uv run pytest -q                         # tests
+uv run ruff check . && uv run black --check . && uv run mypy fibonacci-color-palette/scripts
+```
+
+Branches: `feat/<slug>` -> PR into `staging` (try skills locally here) -> PR `staging` -> `main`
+(human approval). CI runs lint, type-check and tests on every PR. More: [plan](docs/plan.md),
+[architecture](docs/architecture.md), [ADRs](docs/adr), [code tree](docs/code-tree.md).
 
 ## License
 

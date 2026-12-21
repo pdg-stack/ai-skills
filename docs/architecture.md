@@ -1,0 +1,28 @@
+# Architecture
+
+`ai-skills` is a collection of Agent Skills. Each skill is a self-contained top-level folder that
+skills.sh serves straight from GitHub; there is no backend, database or deployment.
+
+## fibonacci-color-palette
+
+```
+input (hue | hex | mood)
+   -> palette.py   resolve hue, apply Fibonacci HSB rule, convert HSB/RGB/hex/HSL
+   -> contrast.py  WCAG ratios, pass/fail table, make_accessible (brightness-only adjust)
+   -> export.py    markdown, CSS, Tailwind, tokens JSON, Figma JSON, HTML preview
+```
+
+Design points:
+
+- Deterministic scripts do all color math; SKILL.md tells the agent to run them instead of
+  computing colors itself.
+- Scripts are standard-library only so an installed skill works with plain `python`.
+- The strict palette is immutable output; `make_accessible` returns a new palette and a change log.
+- Dev tooling (pytest, ruff, black, mypy) lives in the repo-root `pyproject.toml`, managed by `uv`.
+
+## Delivery
+
+- CI (GitHub Actions `ci.yml`): ruff, black, mypy, pytest on PRs into `staging`/`main` and on push
+  to `staging`.
+- Rollback: revert the merge commit on `main`; skills.sh serves whatever is on the default branch.
+- Not applicable to this repo: API docs, dashboard screenshots, infrastructure diagram.

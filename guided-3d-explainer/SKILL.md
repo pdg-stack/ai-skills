@@ -17,7 +17,7 @@ not enough.
 
    | Question is about | Load |
    |---|---|
-   | Scaling, databases, caching, queues, consensus, reliability, whole-system designs | [references/system-design.md](references/system-design.md) |
+   | Scaling, databases, caching, queues, consensus, reliability, whole-system designs | [references/system_design.md](references/system_design.md) |
    | Internet protocols: HTTP, DNS, TCP/UDP, IP, BGP, TLS, Wi-Fi, SSH, VPNs, email, Modbus | [references/protocols.md](references/protocols.md) |
    | Data structures, algorithms, Big-O, sorting, graphs, DP, backtracking | [references/algorithms.md](references/algorithms.md) |
    | Circuits, components, sensors, op-amps, 555 timer, digital logic | [references/electronics.md](references/electronics.md) |
@@ -104,5 +104,5 @@ Then paraphrase and rebuild in your own words and visuals.
 - **Never invent a URL.** Use only routes listed in the reference file, or the site's base URL.
 - **Do not claim a feature the site lacks.** Protocol Explorer has no per-protocol URLs, so link the site root and
   name the protocol to select, in the same sentence as the link.
-- To add a new reference site, follow [references/adding-a-site.md](references/adding-a-site.md).
+- To add a new reference site, follow [references/adding_a_site.md](references/adding_a_site.md).
 - Maintainers only: `scripts/validate.py` checks frontmatter, links, hosts, lesson counts and secrets. It is not part of answering a question. Offline it has no side effects; with `--online` it makes one GET to the Electronics 101 sitemap.
