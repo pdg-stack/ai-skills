@@ -10,7 +10,6 @@ ai-skills/
   .github/workflows/ci.yml       lint, type-check, test
   docs/
     plan.md                      approved plan for fibonacci-color-palette
-    guided-3d-explainer-testing.md  checks and manual test questions for guided-3d-explainer
     architecture.md              design notes
     screenshots/                 preview page screenshots (embedded in README)
     adr/                         architecture decision records
@@ -30,8 +29,5 @@ ai-skills/
     references/algorithms.md     Algo Lab: 86-lesson index and keyword hints
     references/electronics.md    Electronics 101: 68-lesson index
     references/adding_a_site.md  how to add another reference site
-  tools/
-    validate_guided_3d_explainer.py   maintainer checks (frontmatter, links, hosts, counts, secrets)
-    test_validate_guided_3d_explainer.py  pytest suite for the validator
   mbb-resume-builder/            existing skill
 ```

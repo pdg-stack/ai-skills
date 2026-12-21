@@ -61,7 +61,7 @@ ai-skills/
 
 `feat/<name>` or `fix/<name>` -> `dev` (work and checks) -> `staging` (local testing by the owner) -> `main` (public; only the owner merges).
 
-Before a change is merged to `staging`: run the skill's checks (for `guided-3d-explainer`, `uv run python tools/validate_guided_3d_explainer.py --online`), scan for secrets, review the diff, and update the docs. See [docs/guided-3d-explainer-testing.md](docs/guided-3d-explainer-testing.md).
+Skills with no Python code, such as `guided-3d-explainer`, have no CI, tests or lint: the owner tests them by hand on `staging`.
 
 ## Development
 

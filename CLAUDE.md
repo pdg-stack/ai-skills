@@ -12,3 +12,9 @@
 - `docs/plan.md` is the approved plan; do not edit it without approval.
 - Update README, docs/code-tree.md and relevant docs in the same PR as code changes.
 - Every script and public function has a docstring explaining why, not just what.
+
+## Exception: guided-3d-explainer (and other prompt-only skills)
+
+The skill is Markdown only. Keep it light: no CI, unit tests, validators, ADRs or extra docs for it.
+The owner tests it by hand on `staging`. Keep its folder to `SKILL.md` and `references/`. The branch
+flow (`dev` -> `staging` -> `main`, owner merges `main`) still applies.
