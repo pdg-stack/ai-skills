@@ -25,9 +25,9 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.mypy]
 strict = true
-mypy_path = "fibonacci-color-palette/scripts"
+mypy_path = "fibonacci-color-palette/scripts:guided-3d-explainer/scripts"
 explicit_package_bases = true
 
 [tool.pytest.ini_options]
-testpaths = ["fibonacci-color-palette/tests"]
-pythonpath = ["fibonacci-color-palette/scripts"]
+testpaths = ["fibonacci-color-palette/tests", "guided-3d-explainer/tests"]
+pythonpath = ["fibonacci-color-palette/scripts", "guided-3d-explainer/scripts"]

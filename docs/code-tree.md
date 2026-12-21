@@ -10,6 +10,7 @@ ai-skills/
   .github/workflows/ci.yml       lint, type-check, test
   docs/
     plan.md                      approved plan for fibonacci-color-palette
+    guided-3d-explainer-testing.md  checks and manual test questions for guided-3d-explainer
     architecture.md              design notes
     screenshots/                 preview page screenshots (embedded in README)
     adr/                         architecture decision records
@@ -22,5 +23,14 @@ ai-skills/
     references/                  mood table, rule background, accessibility notes
     assets/preview_template.html strict vs accessible preview markup
     tests/                       pytest suites for palette, contrast, export
+  guided-3d-explainer/
+    SKILL.md                     workflow: explain with inline lesson links, build a visual only on request
+    references/system_design.md  Designed to Scale: route pattern and 40-lesson index
+    references/protocols.md      Protocol Explorer: 39 protocols (no per-protocol URLs)
+    references/algorithms.md     Algo Lab: 86-lesson index and keyword hints
+    references/electronics.md    Electronics 101: 68-lesson index
+    references/adding_a_site.md  how to add another reference site
+    scripts/validate.py          maintainer checks: frontmatter, links, hosts, counts, secrets
+    tests/                       pytest suite for validate.py
   mbb-resume-builder/            existing skill
 ```

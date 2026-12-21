@@ -12,8 +12,8 @@ Or install a single skill:
 
 ```sh
 npx skills add pdg-stack/ai-skills/mbb-resume-builder
-npx skills add pdg-stack/ai-skills/guided-3d-explainer
 npx skills add pdg-stack/ai-skills/fibonacci-color-palette
+npx skills add pdg-stack/ai-skills/guided-3d-explainer
 ```
 
 ## Skills in this repo
@@ -21,8 +21,8 @@ npx skills add pdg-stack/ai-skills/fibonacci-color-palette
 | Skill | Description |
 |---|---|
 | [`mbb-resume-builder`](./mbb-resume-builder) | Build or rewrite a resume/CV in the exact style top strategy consulting firms (McKinsey, BCG, Bain) expect, delivered as a one-page `.docx`/`.pdf` plus a reviewer-notes document. |
-| [`guided-3d-explainer`](./guided-3d-explainer) | Explain system design, internet protocols, algorithms and electronics concepts with a plain-language What/Why/When answer, an original step-through interactive visual, and a link to the matching lesson on the author's guided reference sites. |
 | [`fibonacci-color-palette`](./fibonacci-color-palette) | Generate a four-color UI palette (primary, text, background, accent) from the Fibonacci HSB rule, check WCAG contrast, offer an accessible variant, and export CSS, Tailwind, design tokens, Figma variables and an HTML preview. |
+| [`guided-3d-explainer`](./guided-3d-explainer) | Explain system design, internet protocols, algorithms and electronics concepts with a plain-language What/Why/When answer that links the matching guided 3D lesson inline, next to each concept. Builds its own step-through visual only on request. |
 
 ### Palette preview
 
