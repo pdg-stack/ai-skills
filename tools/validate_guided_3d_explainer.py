@@ -11,7 +11,7 @@ With --online it also fetches the Electronics 101 sitemap and confirms every ele
 exists.
 
 Side effects: none offline. --online makes one HTTPS GET to the Electronics 101 sitemap.
-Usage:  uv run python scripts/validate.py [--online]
+Usage:  uv run python tools/validate_guided_3d_explainer.py [--online]
 Exit code is 0 when all checks pass, 1 otherwise.
 """
 
@@ -20,7 +20,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-SKILL_DIR = Path(__file__).resolve().parent.parent
+SKILL_DIR = Path(__file__).resolve().parent.parent / "guided-3d-explainer"
 REFS = SKILL_DIR / "references"
 HOSTS = {
     "designed-to-scale.vercel.app",
@@ -57,6 +57,12 @@ def frontmatter_checks(skill_md: str) -> None:
         0 < len(fields.get("description", "")) <= 1024,
         f"description length {len(fields.get('description', ''))} <= 1024",
     )
+
+
+def lean_checks() -> None:
+    """The installed skill should carry only SKILL.md and references/, nothing else."""
+    extra = sorted(p.name for p in SKILL_DIR.iterdir() if p.name not in {"SKILL.md", "references"})
+    check(not extra, f"skill folder holds only SKILL.md and references/ (extra: {extra})")
 
 
 def link_checks(skill_md: str) -> None:
@@ -121,7 +127,7 @@ def online_check(slugs: list[str]) -> None:
 def secret_checks() -> None:
     """Fail when any skill file contains something that looks like a secret or a personal path."""
     for path in SKILL_DIR.rglob("*"):
-        if path.is_file() and path.suffix in {".md", ".py", ".json"} and path.name != "validate.py":
+        if path.is_file() and path.suffix in {".md", ".py", ".json"}:
             check(
                 not SECRET_PATTERN.search(path.read_text(encoding="utf8")),
                 f"no secrets or personal paths: {path.relative_to(SKILL_DIR)}",
@@ -133,6 +139,7 @@ def main() -> int:
     skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf8")
     frontmatter_checks(skill_md)
     link_checks(skill_md)
+    lean_checks()
     url_checks()
     elec = count_checks()
     secret_checks()

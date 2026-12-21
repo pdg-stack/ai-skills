@@ -1,10 +1,10 @@
-"""Tests for scripts/validate.py.
+"""Tests for tools/validate_guided_3d_explainer.py.
 
 Why: the validator is what keeps the reference files honest (counts, links, hosts, secrets), so
 it must itself be checked. The tests run offline and only touch files inside the skill folder.
 """
 
-import validate
+import validate_guided_3d_explainer as validate
 
 
 def test_offline_validation_passes() -> None:
@@ -13,6 +13,7 @@ def test_offline_validation_passes() -> None:
     skill_md = (validate.SKILL_DIR / "SKILL.md").read_text(encoding="utf8")
     validate.frontmatter_checks(skill_md)
     validate.link_checks(skill_md)
+    validate.lean_checks()
     validate.url_checks()
     validate.count_checks()
     validate.secret_checks()

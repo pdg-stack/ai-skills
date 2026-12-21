@@ -18,8 +18,4 @@
 | Secure access | SSH, TLS/SSL, HTTP Proxy, SOCKS5, Reverse Proxy, WireGuard, IPsec |
 | Industrial | Modbus |
 
-## How to point the user to it
-
-- Link: https://protocol-explorer-alpha.vercel.app/
-- Then say: "Select **<Protocol>** in the left list and press Play, or Step to go one packet at a time."
-- If the protocol is not in the list above, link the root and name the closest one (for example, HTTP/3 maps to QUIC).
+If a protocol is not listed, link the root and name the closest one (for example, HTTP/3 maps to QUIC).

@@ -30,7 +30,8 @@ ai-skills/
     references/algorithms.md     Algo Lab: 86-lesson index and keyword hints
     references/electronics.md    Electronics 101: 68-lesson index
     references/adding_a_site.md  how to add another reference site
-    scripts/validate.py          maintainer checks: frontmatter, links, hosts, counts, secrets
-    tests/                       pytest suite for validate.py
+  tools/
+    validate_guided_3d_explainer.py   maintainer checks (frontmatter, links, hosts, counts, secrets)
+    test_validate_guided_3d_explainer.py  pytest suite for the validator
   mbb-resume-builder/            existing skill
 ```

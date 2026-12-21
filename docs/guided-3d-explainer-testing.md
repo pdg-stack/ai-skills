@@ -3,8 +3,8 @@
 ## Automated checks
 
 ```sh
-uv run python guided-3d-explainer/scripts/validate.py --online
-uv run ruff check . && uv run black --check . && uv run mypy guided-3d-explainer/scripts && uv run pytest -q
+uv run python tools/validate_guided_3d_explainer.py --online
+uv run ruff check . && uv run black --check . && uv run mypy tools && uv run pytest -q
 ```
 
 Checks: frontmatter (name matches folder, description at most 1024 characters), relative links resolve, every URL in `references/` uses one of the four known sites, lesson counts (40 system design, 86 algorithms, 68 electronics), no secrets or personal paths, and (with `--online`) every Electronics 101 slug exists in the live sitemap.
@@ -28,10 +28,8 @@ Run each in a fresh session with `/guided-3d-explainer <question>`.
 
 | Check | Result |
 |---|---|
-| `validate.py --online` | Passes (0 problems) |
-| ruff, black, mypy, pytest (29 tests) | Pass |
+| `validate_guided_3d_explainer.py --online` | Passes (0 problems); also checks the skill folder holds only `SKILL.md` and `references/` |
+| ruff, black, mypy, pytest | Pass |
 | Secret and personal-path scan | Clean |
-| System design question | Run. Link-first behaviour confirmed. Inline-link behaviour was added afterwards and has not been re-run on this question |
-| Protocols question | Run once with end-of-answer links; the inline-link version was then reproduced by hand, not by running the skill |
-| Algorithms and electronics questions | Not run yet |
-| Build-on-request path | Not run with the final skill. An earlier build of the load balancing and caching visual loaded without console errors, but its animation was not observed because the test tab was hidden |
+| Questions run with the shipped skill | Load balancing and caching, how email works, heap sort, AC vs DC: inline links, closing question, no visual built |
+| Build-on-request path | Not run with the shipped skill |
