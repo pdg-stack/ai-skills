@@ -8,3 +8,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 palette_out/
+
+# Private working material: never commit
+/docs/
+/tests/
