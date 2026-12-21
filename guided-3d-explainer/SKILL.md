@@ -1,14 +1,15 @@
 ---
 name: guided-3d-explainer
-description: Explain a technical concept in system design, networking and internet protocols, algorithms and data structures, or electronics with a plain-language What/Why/When explanation, an original interactive step-through visual that Claude builds (step buttons, toggles, sliders, optional 3D), and a link to the matching lesson on the author's guided reference sites. Use for "how does X work", "explain X", "what is X", "visualize X", "difference between X and Y", "X vs Y" on topics like load balancing, caching, sharding, consensus, DNS, TCP, TLS, BGP, Big-O, binary search, graphs, dynamic programming, Ohm's law, resistors, LEDs, capacitors, transistors, op-amps, 555 timers, logic gates.
+description: Explain a technical concept in system design, networking and internet protocols, algorithms and data structures, or electronics. Gives a short plain-language What/Why/When explanation and links first to the matching guided 3D lesson on the author's reference sites (the lesson already is the visualization, so nothing is rebuilt). Only if the user is not satisfied does it offer to build its own interactive step-through visual (slower) or point to the closest related lesson. Use for "how does X work", "explain X", "what is X", "visualize X", "difference between X and Y", "X vs Y" on topics like load balancing, caching, sharding, consensus, DNS, TCP, TLS, BGP, Big-O, binary search, graphs, dynamic programming, Ohm's law, resistors, LEDs, capacitors, transistors, op-amps, 555 timers, logic gates.
 license: MIT
 ---
 
 # Guided 3D Explainer
 
-Answers a concept question in four parts: a short plain-language explanation, a visual you build
-yourself that the user can step through, a comparison table when several things are compared, and a
-link to the matching lesson on the user's reference sites.
+Answers a concept question with a short plain-language explanation and a link to the matching guided
+3D lesson on the user's reference sites. Those lessons already are the step-through visualization, so
+**do not rebuild one on the first answer.** Build your own visual only after the user says the link was
+not enough.
 
 ## Workflow
 
@@ -24,27 +25,40 @@ link to the matching lesson on the user's reference sites.
    If the question spans two domains (for example "how does TLS use encryption"), load the closest
    one and mention the other site in the closing line.
 
-2. **Find the lesson.** Look the topic up in the reference file's route table and note the URL. If the
-   table has no match, say so, link the site's closest lesson, and answer from your own knowledge.
-   Browse the site (see "Reading a lesson") only when the user asks you to match the lesson's steps.
+2. **Find the lesson.** Look the topic up in the reference file's route table and note the URL.
+   - **Match found:** the normal case. Go to step 3.
+   - **No exact match:** pick the closest lesson in the table and call it the "closest match", not the
+     exact topic. Go to step 3.
+   - Browse the site (see "Reading a lesson") only when the user asks you to match the lesson's steps.
 
 3. **Explain.** Order: **What**, **Why**, **When**.
    - Bullets, full sentences, no jargon-packed fragments.
    - Assume no prior knowledge unless the user shows otherwise. Define any term the first time it appears.
    - Concise and precise. Add depth only when the user asks to elaborate.
+   - "X vs Y (vs Z)" goes in one side-by-side table with the same rows for every column
+     (for example: what it is, strength, weakness, when to pick it).
 
-4. **Build an original visual.** See "Building the visual" below.
+4. **Give the link first, and do not build a visual.** Put it right after the explanation as
+   `Lesson: <title> - <url>`, with one line on what the user can do there, using only what the reference
+   file says is interactive (for example "step through the diagram stage by stage"). If the question covers
+   several topics (for example load balancing and caching), give one link per topic. Say when the original
+   site is the better hands-on experience (Electronics 101 almost always is, because the user can rewire
+   the circuit).
 
-5. **Compare, if asked.** "X vs Y (vs Z)" goes in one side-by-side table with the same rows for every column
-   (for example: what it is, strength, weakness, when to pick it).
+5. **Then ask one question, and stop.** Close with:
+   > Does the lesson cover what you needed? If not, I can **build my own step-through visual** (this takes
+   > longer), or **point you to the closest related lesson** (name one or two neighbours from the table).
 
-6. **Close with the source link**, as `Lesson: <title> - <url>`. Say when the original site is the better
-   hands-on experience (Electronics 101 almost always is, because the user can rewire the circuit).
+   Do nothing further until the user answers.
+
+6. **Only on request, build the visual.** If the user chooses to build one, or asked up front for a custom
+   visual ("build me", "make a simulation", "your own animation"), follow "Building the visual". If they
+   choose the closest lesson, give those links with a one-line reason each is close.
 
 ## Building the visual
 
-Every visual is original: your own layout, colours, labels and wording. The sites are a source for the
-sequence of ideas and for the link, not for copying.
+Used only after the user asks for it (workflow step 6). Every visual is original: your own layout, colours,
+labels and wording. The sites are a source for the sequence of ideas and for the link, not for copying.
 
 - **Always include:** Next, Back and Reset buttons; a step counter ("Step 3 of 8"); one short caption per step
   that says what changed and why; keyboard arrows for Next/Back.
@@ -74,6 +88,7 @@ Then paraphrase and rebuild in your own words and visuals.
   you; use the page only to learn the lesson's topic and step order.
 - **If a lesson cannot be read** (blocked, blank, offline), say so in one line, fall back to your own knowledge, and
   still link the closest lesson.
+- **Link before building.** Never build a visual on the first answer when a matching or closest lesson exists.
 - **Never invent a URL.** Use only routes listed in the reference file, or the site's base URL.
 - **Do not claim a feature the site lacks.** Protocol Explorer has no per-protocol URLs, so link the site root and
   name the protocol to select.
