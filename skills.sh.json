@@ -3,6 +3,13 @@
   "notGrouped": "bottom",
   "groupings": [
     {
+      "title": "Design",
+      "description": "Skills that generate and validate design assets.",
+      "skills": [
+        "fibonacci-color-palette"
+      ]
+    },
+    {
       "title": "Career",
       "description": "Skills for building and reviewing job-application documents.",
       "skills": [

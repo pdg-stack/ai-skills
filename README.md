@@ -13,6 +13,7 @@ Or install a single skill:
 ```sh
 npx skills add pdg-stack/ai-skills/mbb-resume-builder
 npx skills add pdg-stack/ai-skills/guided-3d-explainer
+npx skills add pdg-stack/ai-skills/fibonacci-color-palette
 ```
 
 ## Skills in this repo
@@ -21,6 +22,7 @@ npx skills add pdg-stack/ai-skills/guided-3d-explainer
 |---|---|
 | [`mbb-resume-builder`](./mbb-resume-builder) | Build or rewrite a resume/CV in the exact style top strategy consulting firms (McKinsey, BCG, Bain) expect, delivered as a one-page `.docx`/`.pdf` plus a reviewer-notes document. |
 | [`guided-3d-explainer`](./guided-3d-explainer) | Explain system design, internet protocols, algorithms and electronics concepts with a plain-language What/Why/When answer, an original step-through interactive visual, and a link to the matching lesson on the author's guided reference sites. |
+| [`fibonacci-color-palette`](./fibonacci-color-palette) | Generate a four-color UI palette (primary, text, background, accent) from the Fibonacci HSB rule, check WCAG contrast, offer an accessible variant, and export CSS, Tailwind, design tokens, Figma variables and an HTML preview. |
 
 ## Repo layout
 
@@ -46,6 +48,20 @@ ai-skills/
 5. Test the skill locally with a coding agent before publishing.
 6. Add the skill to the table above and to `skills.sh.json`.
 7. Commit, push to `main`, done — no registry submission needed. Once the repo is public, `npx skills add pdg-stack/ai-skills` works immediately, and skills.sh lists it automatically from install telemetry the first time someone installs it.
+
+## Development
+
+Python tooling uses [`uv`](https://docs.astral.sh/uv/). Skill scripts themselves are stdlib-only.
+
+```sh
+uv sync                                  # create .venv and install dev tools
+uv run pytest -q                         # tests
+uv run ruff check . && uv run black --check . && uv run mypy fibonacci-color-palette/scripts
+```
+
+Branches: `feat/<slug>` -> PR into `staging` (try skills locally here) -> PR `staging` -> `main`
+(human approval). CI runs lint, type-check and tests on every PR. More: [plan](docs/plan.md),
+[architecture](docs/architecture.md), [ADRs](docs/adr), [code tree](docs/code-tree.md).
 
 ## License
 
