@@ -4,7 +4,7 @@
 - **Author:** Dilum Sanjaya
 - **Route pattern:** hash routes, `https://designed-to-scale.vercel.app/#/<slug>/<step>`. Step 1 is the first step; the step number in the URL jumps to that step (for example `#/load-balancing/2`). Link to `/1` unless a later step is the point.
 - **Interactivity (verified):** an isometric diagram with live stat tiles (users, requests per second, latency, errors, healthy servers) that changes as you advance. Each lesson is 10 to 12 steps with Back/Next, Replay, Pause, a step timeline, a "key idea" box and "what changed" notes. Arrow keys step, Space pauses. Also has Practice, Blueprints and Cheatsheets tabs (not explored).
-- **Quirks:** JavaScript only, so a plain fetch returns an empty shell. 20+ interface languages. 39 lessons are listed in the menu.
+- **Quirks:** JavaScript only, so a plain fetch returns an empty shell. 20+ interface languages. 40 lessons are listed in the menu.
 
 ## Topic to URL
 
