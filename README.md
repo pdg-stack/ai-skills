@@ -32,51 +32,6 @@ dashboard and light/dark variants.
 ![Light, strict, palette tab](docs/screenshots/preview_light_strict.png)
 ![Dark, dashboard tab](docs/screenshots/preview_dark_dashboard.png)
 
-## Repo layout
-
-Each skill lives in its own top-level folder, named exactly like the skill's `name` field:
-
-```text
-ai-skills/
-  <skill-name>/
-    SKILL.md        # required — frontmatter (name, description) + instructions
-    scripts/         # optional — executable helpers the skill can call
-    references/      # optional — longer docs loaded on demand, not upfront
-    assets/          # optional — templates, fixtures, static files
-```
-
-`skills.sh.json` at the repo root groups skills into sections on the repo's skills.sh page (cosmetic only — see [docs](https://www.skills.sh/docs/customize)).
-
-## Contributing / adding a new skill
-
-1. Create a new top-level folder named after the skill.
-2. Fill in `SKILL.md` frontmatter: `name` (must match the folder name, lowercase-hyphenated) and `description` (what it does + when an agent should trigger it).
-3. Keep `SKILL.md` itself short — move long reference material into `references/` and link to it.
-4. If you add `scripts/`, keep them deterministic and document what they do and any side effects (network calls, file writes) in `SKILL.md`. If a script has dependencies, include a `package.json` (or equivalent) inside the skill folder so it's self-contained.
-5. Test the skill locally with a coding agent before publishing.
-6. Add the skill to the table above and to `skills.sh.json`.
-7. Follow the branch flow below. No registry submission is needed: once a skill is on `main`, `npx skills add pdg-stack/ai-skills` works, and skills.sh lists it automatically from install telemetry the first time someone installs it.
-
-### Branch flow
-
-`feat/<name>` or `fix/<name>` -> `dev` (work and checks) -> `staging` (local testing by the owner) -> `main` (public; only the owner merges).
-
-Skills with no Python code, such as `guided-3d-explainer`, have no CI, tests or lint: the owner tests them by hand on `staging`.
-
-## Development
-
-Python tooling uses [`uv`](https://docs.astral.sh/uv/). Skill scripts themselves are stdlib-only.
-
-```sh
-uv sync                                  # create .venv and install dev tools
-uv run pytest -q                         # tests
-uv run ruff check . && uv run black --check . && uv run mypy fibonacci-color-palette/scripts
-```
-
-Branches: `feat/<slug>` -> PR into `staging` (try skills locally here) -> PR `staging` -> `main`
-(human approval). CI runs lint, type-check and tests on every PR. More: [plan](docs/plan.md),
-[architecture](docs/architecture.md), [ADRs](docs/adr), [code tree](docs/code-tree.md).
-
 ## License
 
 MIT — see [LICENSE](./LICENSE).

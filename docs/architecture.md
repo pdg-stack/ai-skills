@@ -21,11 +21,11 @@ Design points:
 - The strict palette is immutable output; `make_accessible` returns a new palette and a change log.
 - The preview is one self-contained file (no network, no build): light/dark x strict/accessible
   palettes are computed in Python and embedded as JSON; the page only renders and copies.
-- Dev tooling (pytest, ruff, black, mypy) lives in the repo-root `pyproject.toml`, managed by `uv`.
+- Dev tooling (pytest, ruff) lives in the repo-root `pyproject.toml`, managed by `uv`. Tests sit
+  outside the skill folder so the distributed skill stays light.
 
 ## Delivery
 
-- CI (GitHub Actions `ci.yml`): ruff, black, mypy, pytest on PRs into `staging`/`main` and on push
-  to `staging`.
+- No CI. Quality gate is local: `uv run pytest -q` (a handful of tests in `tests/`) and `ruff`.
 - Rollback: revert the merge commit on `main`; skills.sh serves whatever is on the default branch.
-- Not applicable to this repo: API docs, dashboard screenshots, infrastructure diagram.
+- Not applicable to this repo: API docs, infrastructure diagram.

@@ -154,6 +154,20 @@
   .site details { border-bottom: 1px solid var(--edge); padding: 10px 0; }
   .site summary { cursor: pointer; font-weight: 600; }
 
+  /* Copy icons (hidden in exported files) */
+  .ic { display: inline-flex; vertical-align: middle; margin-left: 6px; color: var(--muted); }
+  .ic svg { width: 13px; height: 13px; }
+  .cp { border: 0; background: transparent; padding: 0; color: inherit; cursor: pointer; font: inherit; }
+  .cp:hover, .chip:hover .ic, .mini:hover .ic, .cp:hover .ic { color: var(--ink); }
+  .cp:hover { text-decoration: underline; }
+  .exporting .ic { display: none; }
+  .btn svg.i { width: 14px; height: 14px; }
+
+  /* Footer */
+  .foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); text-align: center; }
+  .foot a { color: var(--ink); font-weight: 600; }
+  .foot .links { display: flex; gap: 8px 18px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+
   /* Copy toast */
   #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; }
   #toast.show { opacity: 1; transform: translateX(-50%); }
@@ -242,6 +256,16 @@
       <div class="stage mock" id="stage" aria-label="Example app"></div>
     </section>
   </div>
+
+  <footer class="foot" id="footer">
+    <div>Fibonacci Color Palette is an open-source skill by <a href="https://github.com/pdg-stack" target="_blank" rel="noopener">pdg-stack</a>.</div>
+    <div class="links">
+      <a href="https://github.com/pdg-stack/ai-skills/tree/main/fibonacci-color-palette#readme" target="_blank" rel="noopener">About this skill (README)</a>
+      <a href="https://github.com/pdg-stack/ai-skills" target="_blank" rel="noopener">All skills on GitHub</a>
+      <a href="https://github.com/pdg-stack/ai-skills" target="_blank" rel="noopener">&#9733; Star the repo</a>
+    </div>
+    <div>Released under the MIT License: free to use, copy, modify and share. Please keep this attribution.</div>
+  </footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -254,6 +278,7 @@ const mock = { nav: "usage", period: 30, mtab: "home", sw: { email: true, digest
 const I = (d) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICON_DL = I('<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/>');
 const ICON_SUN = I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+const IC = `<span class="ic">${'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'}</span>`;
 const ICON_MOON = I('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
 
 const PAIR_LABEL = {
@@ -340,15 +365,15 @@ function renderPills() {
     const c = v.colors[r];
     return `<div class="pill-wrap">
       <button class="pill" style="background:${c.hex}" data-copy="${c.hex}" aria-label="Copy ${r} ${c.hex}"></button>
-      <div class="pname">${r}</div><div class="phex">${c.hex}</div>
-      <div class="chips">${["rgb", "hsl", "hsb"].map((k) => `<button class="chip" data-copy="${fmt(c, k)}">${fmt(c, k)}</button>`).join("")}</div>
+      <div class="pname">${r}</div><button class="cp phex" data-copy="${c.hex}" title="Copy ${c.hex}">${c.hex}${IC}</button>
+      <div class="chips">${["rgb", "hsl", "hsb"].map((k) => `<button class="chip" data-copy="${fmt(c, k)}" title="Copy">${fmt(c, k)}${IC}</button>`).join("")}</div>
       <div class="prole">${ROLE_DESC[r]}</div></div>`;
   }).join("");
 }
 function renderStrip() {
   const strip = document.getElementById("strip");
   strip.hidden = state.tab === "palette"; // the full pills are already on the Palette tab
-  strip.innerHTML = ROLES.map((r) => `<button class="mini" data-copy="${hex(r)}" title="Copy ${r} ${hex(r)}"><i style="background:${hex(r)}"></i>${r} ${hex(r)}</button>`).join("") +
+  strip.innerHTML = ROLES.map((r) => `<button class="mini" data-copy="${hex(r)}" title="Copy ${r} ${hex(r)}"><i style="background:${hex(r)}"></i>${r} ${hex(r)}${IC}</button>`).join("") +
     `<small>${state.theme} · ${state.variant}</small>`;
 }
 function renderPairs() {
@@ -357,7 +382,7 @@ function renderPairs() {
     `<tr><th>Pair</th><th>Preview</th><th>Ratio</th><th>Needs</th><th>Result</th></tr>` +
     v.pairs.map((p) => `<tr><td>${PAIR_LABEL[p.pair]}</td>
       <td><span class="sample" style="background:${hex(p.background)};color:${hex(p.foreground)}">Aa 123</span></td>
-      <td><button class="chip" data-copy="${p.ratio}:1">${p.ratio}:1</button></td><td>${p.required}:1</td>
+      <td><button class="chip" data-copy="${p.ratio}:1" title="Copy">${p.ratio}:1${IC}</button></td><td>${p.required}:1</td>
       <td class="${p.passed ? "ok" : "bad"}">${p.passed ? "Pass" : "Fail"} ${tag(p.aaa, "AAA", "not AAA")}</td></tr>`).join("");
   document.getElementById("changes").innerHTML = v.changes.map((c) => `<li>${c}</li>`).join("");
 }
@@ -368,14 +393,14 @@ function renderScores() {
     v.scores.map((s) => {
       const cell = (name, ratio) => `<span class="sample" style="background:${s.hex};color:${name === "white" ? "#fff" : "#000"};border:1px solid rgba(0,0,0,.12)">Aa</span>
         ${ratio}:1 ${tag(ratio >= 4.5, "AA", ratio >= 3 ? "large only" : "fail")}`;
-      return `<tr><td><span class="dot" style="background:${s.hex}"></span> <b style="text-transform:capitalize">${s.role}</b> <span class="phex" style="font-size:12px">${s.hex}</span></td>
+      return `<tr><td><span class="dot" style="background:${s.hex}"></span> <b style="text-transform:capitalize">${s.role}</b> <button class="cp phex" style="font-size:12px" data-copy="${s.hex}" title="Copy ${s.hex}">${s.hex}${IC}</button></td>
         <td>${cell("white", s.white)}</td><td>${cell("black", s.black)}</td><td><b>${s.best}</b></td></tr>`;
     }).join("");
 }
 function renderMeaning() {
   const v = cur();
   document.getElementById("meaning").innerHTML = ROLES.map((r) => `<div class="card">
-    <h3><span class="dot" style="background:${v.colors[r].hex}"></span>${r} <span class="phex" style="font-size:12px">${v.colors[r].hex}</span></h3>
+    <h3><span class="dot" style="background:${v.colors[r].hex}"></span>${r} <button class="cp phex" style="font-size:12px" data-copy="${v.colors[r].hex}" title="Copy ${v.colors[r].hex}">${v.colors[r].hex}${IC}</button></h3>
     <h4>Represents</h4><ul>${MEANING[r].is.map((t) => `<li class="is">${t}</li>`).join("")}</ul>
     <h4>Does not represent</h4><ul>${MEANING[r].not.map((t) => `<li class="not">${t}</li>`).join("")}</ul></div>`).join("");
 }
@@ -459,6 +484,7 @@ function skinContent() {
     <details><summary>Can I use the accent for buttons?</summary><p>Yes for a secondary action. Keep the primary for the main one.</p></details>
     <details><summary>Why is strict different from accessible?</summary><p>Strict follows the rule exactly. Accessible nudges brightness only as far as WCAG AA needs.</p></details></div>`;
 }
+let mockAll = false; // true while exporting: show every skin, one after another
 function renderMock() {
   const dark = state.theme === "dark";
   const f = document.getElementById("stage");
@@ -469,7 +495,10 @@ function renderMock() {
   set("--card", dark ? `color-mix(in srgb, ${hex("background")}, ${hex("text")} 7%)` : hex("background"));
   set("--page", dark ? hex("background") : `color-mix(in srgb, ${hex("background")}, ${hex("text")} 6%)`);
   set("--edge", `color-mix(in srgb, ${hex("background")}, ${hex("text")} 20%)`);
-  f.innerHTML = state.skin === "mobile" ? skinMobile() : state.skin === "content" ? skinContent() : skinDesktop();
+  const skin = { desktop: skinDesktop, mobile: skinMobile, content: skinContent };
+  f.innerHTML = mockAll
+    ? Object.entries(skin).map(([k, fn]) => `<h3 style="margin:${k === "desktop" ? 0 : 22}px 0 10px;text-transform:capitalize">${k} view</h3>${fn()}`).join("")
+    : skin[state.skin]();
 }
 document.getElementById("stage").addEventListener("click", (e) => {
   const t = e.target.closest("[data-act]"); if (!t) return;
@@ -522,6 +551,7 @@ function render() {
   renderPills(); renderStrip(); renderPairs(); renderScores(); renderMock(); renderMeaning(); renderCompare();
   document.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = () => copy(b.dataset.copy)));
 }
+["copy-css", "copy-report", "copy-pairs", "copy-compare"].forEach((id) => document.getElementById(id).insertAdjacentHTML("afterbegin", IC.replace('class="ic"', 'class="ic" style="margin:0 6px 0 0"')));
 document.getElementById("copy-css").onclick = () => copy(cssText(), "CSS variables");
 document.getElementById("copy-report").onclick = () => copy(reportText(), "palette as text");
 document.getElementById("copy-pairs").onclick = () => copy(pairsText(), "contrast results");
@@ -544,10 +574,12 @@ async function download(blob, name) {
 const fileBase = (target) => `fibonacci_color_palette_${DATA.hue}_${state.theme}_${state.variant}${target === "full" ? "" : "_" + target.replace("sec-", "")}`;
 const SCALE = 2;
 
-async function renderCanvas(target, pad) {
+async function renderCanvas(target, pad, single) {
   // Draw the DOM into an SVG <foreignObject>, then onto a canvas. Works offline, no libraries.
   const main = document.getElementById("report");
   main.classList.add("all", "exporting", "measuring"); // measure in "export layout"
+  const allMocks = !single && (target === "full" || target === "sec-dashboard");
+  if (allMocks) { mockAll = true; renderMock(); }
   let node, w, h;
   if (target === "full") {
     node = main.cloneNode(true); w = main.offsetWidth; h = main.offsetHeight;
@@ -557,6 +589,7 @@ async function renderCanvas(target, pad) {
     node.appendChild(el.cloneNode(true)); w = main.offsetWidth; h = el.offsetHeight + pad * 2;
   }
   main.classList.remove("all", "exporting", "measuring");
+  if (allMocks) { mockAll = false; renderMock(); }
   node.classList.add("all", "exporting");
   node.querySelectorAll(".noexport").forEach((n) => n.remove());
   const css = [...document.querySelectorAll("style")].map((st) => st.textContent).join("\n");
@@ -605,9 +638,14 @@ async function exportPdf(target) {
   try {
     // Each section becomes a block; blocks are packed onto A4 pages without cutting a section
     // in half (a section taller than a page is sliced). The result can be many pages.
-    const ids = target === "full" ? ["pagehead", ...[...document.querySelectorAll(".sec")].map((e) => e.id)] : [target];
-    const blocks = [];
-    for (const id of ids) blocks.push(await renderCanvas(id, 10));
+    const ids = target === "full" ? ["pagehead", ...[...document.querySelectorAll(".sec")].map((e) => e.id), "footer"] : [target];
+    const blocks = [], keep = state.skin;
+    for (const id of ids) {
+      if (id === "sec-dashboard") { // one block per mock so each lands whole on a page
+        for (const sk of ["desktop", "mobile", "content"]) { state.skin = sk; renderMock(); blocks.push(await renderCanvas(id, 10, true)); }
+        state.skin = keep; renderMock();
+      } else blocks.push(await renderCanvas(id, 10));
+    }
     const W = blocks[0].width, H = Math.round((W * 842) / 595), pages = [];
     const fresh = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.fillStyle = "#f6f6f8"; x.fillRect(0, 0, W, H); return c; };
     let page = fresh(), y = 0;
