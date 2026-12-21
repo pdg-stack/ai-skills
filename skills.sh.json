@@ -8,6 +8,13 @@
       "skills": [
         "mbb-resume-builder"
       ]
+    },
+    {
+      "title": "Learning",
+      "description": "Skills that explain technical concepts with interactive visuals.",
+      "skills": [
+        "guided-3d-explainer"
+      ]
     }
   ]
 }
