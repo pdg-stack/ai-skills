@@ -1,0 +1,75 @@
+---
+name: fibonacci-color-palette
+description: Generate a four-color UI palette (primary, text, background, accent) from the Fibonacci HSB rule, check WCAG contrast, offer a minimally adjusted accessible variant, and export to CSS variables, Tailwind, design tokens JSON, Figma variables, plus an HTML preview. Use when the user asks to "make me a color palette", "pick brand colors", "Fibonacci palette", "colors for my landing page", gives a hue, mood ("calm fintech") or brand hex and wants matching text, background and accent colors, or asks for CSS/Tailwind/token color exports. Not for typography, spacing, or extracting colors from images.
+license: MIT
+---
+
+# Fibonacci color palette
+
+Builds a four-color palette from one hue using the "Fibonacci HSB rule", validates WCAG 2.x
+contrast, and exports it. **Always run the scripts; never compute colors or contrast yourself.**
+
+## The strict rule
+
+Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144.
+
+| Role | Hue | Saturation | Brightness |
+|---|---|---|---|
+| Primary | H (0-360) | 55 | 89 |
+| Text | H | 89 | 55 |
+| Background | H | 5 | 100 |
+| Accent | (H + 144) mod 360 | 55 | 89 |
+
+Assumptions (the source is ambiguous): text and background keep the primary's hue; accent keeps the
+primary's saturation and brightness. Known gap: the rule ignores contrast, so the strict palette
+often fails WCAG (for example primary on background at hue 210 is 2.45:1). Say so when it happens.
+
+## Workflow
+
+1. **Resolve one hue.** Use the user's hue, or a brand hex (its hue is used; saturation and
+   brightness are replaced by the rule), or a mood word (see `references/mood_to_hue.md`). If the
+   input is ambiguous, ask one short question; for "surprise me" pass a mood the script treats as
+   unknown, optionally with `--seed`.
+2. **Generate and export** (needs only Python 3.12+, no packages). Run from the skill folder:
+
+   ```sh
+   python scripts/export.py --hue 210 --out-dir palette_out
+   python scripts/export.py --hex "#3366cc" --out-dir palette_out
+   python scripts/export.py --mood "calm fintech" --out-dir palette_out
+   ```
+
+   This writes strict and accessible variants in every format plus
+   `fibonacci_palette_preview.html`. For a quick look, `python scripts/palette.py --hue 210` prints
+   the palette as JSON and `python scripts/contrast.py --hue 210` prints both contrast tables.
+3. **Report.** Show the strict hex table, the contrast pass/fail table, and what the accessible
+   variant changed (it only lowers brightness; hue and saturation are kept). The strict palette is
+   the default and is never silently altered. Recommend the accessible variant where strict fails.
+4. **Preview.** Offer the generated HTML preview (strict and accessible side by side with sample
+   heading, button and badge). If a publish-as-artifact tool is available, publish it.
+5. **Explain** each role in one sentence (see the table above and `references/fibonacci_rule.md`).
+6. **Figma (optional).** If a Figma connector is available and the user wants variables, use the
+   `*_figma.json` file as the source of values; otherwise leave the JSON for manual import.
+
+## Contrast pairs checked
+
+| Pair | Needs |
+|---|---|
+| text on background | 4.5:1 |
+| text on primary | 4.5:1 |
+| accent on background | 3:1 |
+| primary on background | 3:1 |
+
+See `references/accessibility_notes.md` for how the adjuster works and its limits.
+
+## Out of scope (v1)
+
+Typography, spacing, image-based extraction. Dark mode, neutrals, semantic colors and alternate
+accent offsets (89, 233 degrees) are planned for v2; say so if asked.
+
+## Files
+
+- `scripts/palette.py`: rule, conversions, mood lookup.
+- `scripts/contrast.py`: WCAG ratios, pass/fail table, accessible adjuster.
+- `scripts/export.py`: markdown, CSS, Tailwind, tokens, Figma, preview.
+- `references/`: mood table, rule background, accessibility notes.
+- `assets/preview_template.html`: preview markup.
