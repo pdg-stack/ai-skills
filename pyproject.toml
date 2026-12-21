@@ -14,9 +14,11 @@ dev = [
 
 [tool.black]
 line-length = 100
+extend-exclude = "(guided-3d-explainer|mbb-resume-builder)"
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["guided-3d-explainer", "mbb-resume-builder"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
