@@ -44,3 +44,23 @@ def test_write_all_snake_case_files(tmp_path: Path) -> None:
             json.loads(p.read_text(encoding="utf-8"))
     html_text = (tmp_path / "fibonacci_palette_preview.html").read_text(encoding="utf-8")
     assert "{{" not in html_text and "Strict" in html_text and "Accessible" in html_text
+
+
+def test_css_includes_dark_block() -> None:
+    from palette import build_dark_palette
+
+    css = to_css(build_palette(210), build_dark_palette(210))
+    assert ":root {" in css and '[data-theme="dark"] {' in css
+    assert len(re.findall(r"--color-\w+: #[0-9A-F]{6};", css)) == 8
+
+
+def test_preview_embeds_all_four_palettes(tmp_path: Path) -> None:
+    from export import build_data, to_preview
+
+    data = build_data(210, "hue 210")
+    themes = data["themes"]
+    assert isinstance(themes, dict) and set(themes) == {"light", "dark"}
+    assert set(themes["light"]) == {"strict", "accessible"}
+    page = to_preview(210, 'mood "</script>"')
+    assert page.count("</script>") == 1  # source text cannot break out of the data script
+    assert "{{data}}" not in page and "const DATA = {" in page

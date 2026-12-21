@@ -9,7 +9,8 @@ skills.sh serves straight from GitHub; there is no backend, database or deployme
 input (hue | hex | mood)
    -> palette.py   resolve hue, apply Fibonacci HSB rule, convert HSB/RGB/hex/HSL
    -> contrast.py  WCAG ratios, pass/fail table, make_accessible (brightness-only adjust)
-   -> export.py    markdown, CSS, Tailwind, tokens JSON, Figma JSON, HTML preview
+   -> export.py    markdown, CSS (light + dark), Tailwind, tokens JSON, Figma JSON,
+                   interactive HTML preview (data embedded as JSON, rendered by inline JS)
 ```
 
 Design points:
@@ -18,6 +19,8 @@ Design points:
   computing colors itself.
 - Scripts are standard-library only so an installed skill works with plain `python`.
 - The strict palette is immutable output; `make_accessible` returns a new palette and a change log.
+- The preview is one self-contained file (no network, no build): light/dark x strict/accessible
+  palettes are computed in Python and embedded as JSON; the page only renders and copies.
 - Dev tooling (pytest, ruff, black, mypy) lives in the repo-root `pyproject.toml`, managed by `uv`.
 
 ## Delivery

@@ -58,3 +58,13 @@ def test_resolve_hue_requires_input() -> None:
     with pytest.raises(ValueError):
         resolve_hue()
     assert resolve_hue(hex_color="#FF0000") == 0
+
+
+def test_dark_palette_uses_fibonacci_numbers() -> None:
+    from palette import build_dark_palette
+
+    p = build_dark_palette(210)
+    assert (p["background"].h, p["background"].s, p["background"].b) == (210, 21, 13)
+    assert (p["text"].s, p["text"].b) == (5, 100)
+    assert p["primary"] == build_palette(210)["primary"]
+    assert p["accent"].h == 354

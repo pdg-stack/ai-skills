@@ -12,6 +12,7 @@ ai-skills/
     plan.md                      approved plan for fibonacci-color-palette
     guided-3d-explainer-testing.md  checks and manual test questions for guided-3d-explainer
     architecture.md              design notes
+    screenshots/                 preview page screenshots (embedded in README)
     adr/                         architecture decision records
     code-tree.md                 this file
   fibonacci-color-palette/
