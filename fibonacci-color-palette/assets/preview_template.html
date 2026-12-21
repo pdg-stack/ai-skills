@@ -79,6 +79,16 @@
   .mock th { color: var(--text); opacity: .7; }
   .link { color: var(--primary); text-decoration: underline; }
 
+  /* Print / PDF */
+  @page { margin: 10mm; }
+  @media print {
+    .noexport { display: none !important; }
+    body { background: #fff; }
+    main { padding: 0; max-width: none; }
+    .card, .frame, .meaning > div { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
   /* Copy toast */
   #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: .2s; pointer-events: none; }
   #toast.show { opacity: 1; transform: translateX(-50%); }
@@ -90,11 +100,18 @@
   <h1>Fibonacci palette</h1>
   <p class="sub" id="source"></p>
 
-  <div class="bar" role="group" aria-label="Palette options">
+  <div class="bar noexport" role="group" aria-label="Palette options">
     <span><span class="lbl">Theme</span><span class="seg" id="seg-theme"></span></span>
     <span><span class="lbl">Variant</span><span class="seg" id="seg-variant"></span></span>
     <button class="btn" id="copy-css">Copy CSS variables</button>
     <button class="btn" id="copy-report">Copy full report</button>
+  </div>
+  <div class="bar noexport" role="group" aria-label="Export">
+    <span class="lbl">Export / share</span>
+    <button class="btn" id="exp-png">PNG</button>
+    <button class="btn" id="exp-jpg">JPG</button>
+    <button class="btn" id="exp-pdf">PDF</button>
+    <button class="btn" id="exp-html">HTML</button>
   </div>
   <p class="note" id="variant-note"></p>
 
@@ -300,7 +317,8 @@ function compareText() {
 }
 
 function render() {
-  document.getElementById("source").textContent = `From ${DATA.source} (hue ${DATA.hue} degrees)`;
+  document.getElementById("source").textContent =
+    `From ${DATA.source} (hue ${DATA.hue} degrees) · ${state.theme} theme · ${state.variant} variant`;
   segment("seg-theme", [["light", "Light"], ["dark", "Dark"]], "theme");
   segment("seg-variant", [["strict", "Strict"], ["accessible", "Accessible"]], "variant");
   document.getElementById("variant-note").textContent = state.variant === "strict"
@@ -308,6 +326,47 @@ function render() {
     : "Accessible: only brightness is adjusted, as little as needed to pass WCAG AA. Hue and saturation are kept.";
   renderPills(); renderPairs(); renderScores(); renderMock(); renderMeaning(); renderCompare();
 }
+/* ---- Export: PNG, JPG, PDF (print dialog), standalone HTML ---- */
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const fileBase = () => `fibonacci_palette_${DATA.hue}_${state.theme}_${state.variant}`;
+
+async function renderImage(type) {
+  // Draw the page into an SVG <foreignObject>, then onto a canvas. Works offline, no libraries.
+  const main = document.querySelector("main");
+  const node = main.cloneNode(true);
+  node.querySelectorAll(".noexport").forEach((n) => n.remove());
+  const w = main.offsetWidth, h = main.offsetHeight, scale = 2;
+  const css = [...document.querySelectorAll("style")].map((st) => st.textContent).join("\n");
+  const body = new XMLSerializer().serializeToString(node);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="background:#f6f6f8;color:#1c1c1e;font:15px/1.5 system-ui,'Segoe UI',sans-serif">
+    <style>${css}</style>${body}</div></foreignObject></svg>`;
+  const img = new Image();
+  await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+  const c = document.createElement("canvas"); c.width = w * scale; c.height = h * scale;
+  const ctx = c.getContext("2d"); ctx.fillStyle = "#f6f6f8"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
+  return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("blocked"))), type, 0.92));
+}
+async function exportImage(type, ext) {
+  try { download(await renderImage(type), `${fileBase()}.${ext}`); toast(`Saved ${ext.toUpperCase()}`); }
+  catch (e) { toast(`${ext.toUpperCase()} export is blocked in this browser. Use PDF or HTML.`); }
+}
+function exportHtml() {
+  // Save this page with the current theme/variant preselected; it stays fully self-contained.
+  const src = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
+    /const state = \{[^}]*\};/, `const state = { theme: "${state.theme}", variant: "${state.variant}" };`);
+  download(new Blob([src], { type: "text/html" }), `${fileBase()}.html`);
+  toast("Saved HTML");
+}
+document.getElementById("exp-png").onclick = () => exportImage("image/png", "png");
+document.getElementById("exp-jpg").onclick = () => exportImage("image/jpeg", "jpg");
+document.getElementById("exp-pdf").onclick = () => { toast("Choose 'Save as PDF' as the printer"); setTimeout(() => window.print(), 400); };
+document.getElementById("exp-html").onclick = exportHtml;
 document.getElementById("copy-css").onclick = () => copy(cssText(), "CSS variables");
 document.getElementById("copy-report").onclick = () => copy(reportText(), "report");
 document.getElementById("compare").onclick = () => copy(compareText(), "comparison table");
