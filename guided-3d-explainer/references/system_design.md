@@ -50,7 +50,3 @@
 | URL shortener, TinyURL | Design a URL Shortener | https://designed-to-scale.vercel.app/#/design-url-shortener/1 |
 | news feed, timeline | Design a News Feed | https://designed-to-scale.vercel.app/#/design-news-feed/1 |
 | chat, messaging app | Design a Chat System | https://designed-to-scale.vercel.app/#/design-chat/1 |
-
-## Course map (9 sections)
-
-1. Foundations (3), 2. Scaling (5), 3. Data & Storage (11), 4. Communication (4), 5. Reliability (4), 6. Architecture (4), 7. Security (3), 8. Shipping (2), 9. Whole Systems (4).
