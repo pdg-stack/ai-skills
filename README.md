@@ -29,8 +29,8 @@ npx skills add pdg-stack/ai-skills/guided-3d-explainer
 `fibonacci-color-palette` writes an interactive page: copyable pills, contrast scores, a mock
 dashboard and light/dark variants.
 
-![Light, accessible](docs/screenshots/preview_light_accessible.png)
-![Dark, strict](docs/screenshots/preview_dark_strict.png)
+![Light, strict, palette tab](docs/screenshots/preview_light_strict.png)
+![Dark, dashboard tab](docs/screenshots/preview_dark_dashboard.png)
 
 ## Repo layout
 
@@ -61,7 +61,7 @@ ai-skills/
 
 `feat/<name>` or `fix/<name>` -> `dev` (work and checks) -> `staging` (local testing by the owner) -> `main` (public; only the owner merges).
 
-Before a change is merged to `staging`: run the skill's checks (for `guided-3d-explainer`, `uv run python guided-3d-explainer/scripts/validate.py --online`), scan for secrets, review the diff, and update the docs. See [docs/guided-3d-explainer-testing.md](docs/guided-3d-explainer-testing.md).
+Skills with no Python code, such as `guided-3d-explainer`, have no CI, tests or lint: the owner tests them by hand on `staging`.
 
 ## Development
 

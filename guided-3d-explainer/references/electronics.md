@@ -80,7 +80,3 @@
 | Logic | 6 7-segment display | display |
 
 Full URL = base URL + slug, for example `https://electronics-101-six.vercel.app/ohms-law`.
-
-## Visual guidance for this domain
-
-Use the real 3D/live-circuit route (three.js, editable values, live current readout) only when the user wants to experiment; otherwise a 2D schematic with a slider for the key value (voltage, resistance, capacitance) and a live current/brightness readout is enough. Show the formula being used (for example V = I x R) and update its numbers as the slider moves.
