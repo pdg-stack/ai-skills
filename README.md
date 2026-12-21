@@ -24,14 +24,6 @@ npx skills add pdg-stack/ai-skills/guided-3d-explainer
 | [`fibonacci-color-palette`](./fibonacci-color-palette) | Generate a four-color UI palette (primary, text, background, accent) from the Fibonacci HSB rule, check WCAG contrast, offer an accessible variant, and export CSS, Tailwind, design tokens, Figma variables and an HTML preview. |
 | [`guided-3d-explainer`](./guided-3d-explainer) | Explain system design, internet protocols, algorithms and electronics concepts with a plain-language What/Why/When answer that links the matching guided 3D lesson inline, next to each concept. Builds its own step-through visual only on request. |
 
-### Palette preview
-
-`fibonacci-color-palette` writes an interactive page: copyable pills, contrast scores, a mock
-dashboard and light/dark variants.
-
-![Light, strict, palette tab](docs/screenshots/preview_light_strict.png)
-![Dark, dashboard tab](docs/screenshots/preview_dark_dashboard.png)
-
 ## Repo layout
 
 Each skill lives in its own top-level folder, named exactly like the skill's `name` field:
@@ -62,20 +54,6 @@ ai-skills/
 `feat/<name>` or `fix/<name>` -> `dev` (work and checks) -> `staging` (local testing by the owner) -> `main` (public; only the owner merges).
 
 Skills with no Python code, such as `guided-3d-explainer`, have no CI, tests or lint: the owner tests them by hand on `staging`.
-
-## Development
-
-Python tooling uses [`uv`](https://docs.astral.sh/uv/). Skill scripts themselves are stdlib-only.
-There is deliberately no CI: a few quick tests and a linter are enough for a skill this small.
-
-```sh
-uv sync                                  # create .venv and install pytest + ruff
-uv run pytest -q                         # tests (tests/)
-uv run ruff check . && uv run ruff format --check .
-```
-
-More: [plan](docs/plan.md), [architecture](docs/architecture.md), [ADRs](docs/adr),
-[code tree](docs/code-tree.md).
 
 ## License
 
